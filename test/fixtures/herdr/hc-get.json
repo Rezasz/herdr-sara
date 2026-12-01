@@ -1,0 +1,46 @@
+{
+  "address": "t5",
+  "argv": [
+    "/bin/zsh",
+    "-l"
+  ],
+  "cols": 120,
+  "created_ms": 1796095875338,
+  "cwd": "/Users/owner/Developer/sara-local",
+  "die_with_parent": false,
+  "exit_code": null,
+  "finished_ms": null,
+  "foreground": {
+    "argv": [
+      "/bin/zsh",
+      "-l"
+    ],
+    "cwd": "/Users/owner/Developer/sara-local",
+    "name": "zsh",
+    "pid": 45004
+  },
+  "identity": "ghostty",
+  "keep": true,
+  "labels": {
+    "herdr.seen": "0",
+    "herdr.space": "sp0ee816bbcefbe1c911fc2790bce4beb3",
+    "herdr.tab": "tb63aa6d9ab03553295a0023ad0055d5a8",
+    "where": "sara-o2-scratch / sara-o2-tab-7f3a"
+  },
+  "name": null,
+  "notify": true,
+  "parent": null,
+  "pid": 45004,
+  "reason": null,
+  "reported": false,
+  "rm": false,
+  "rows": 40,
+  "screen": "exact",
+  "signal": null,
+  "state": "live",
+  "status": null,
+  "status_ms": null,
+  "template": null,
+  "title": "",
+  "turn": 0
+}

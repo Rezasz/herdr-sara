@@ -1,0 +1,51 @@
+// SA-17 plants: one apply → test → revert each, run by the reviewer (never by the implementer).
+export default [
+  {
+    id: "P1",
+    file: "mods/sara/core/overview.js",
+    find: "readOnly: s?.address == null,",
+    replace: "readOnly: s?.address == null, ...s,",
+    test: "test/overview.test.mjs",
+    name: "overview: decision rows never carry a WFC message or action",
+  },
+  {
+    id: "P2",
+    file: "mods/sara/core/overview.js",
+    find: "hasRecommendation: rec !== null,",
+    replace: "hasRecommendation: true,",
+    test: "test/overview.test.mjs",
+    name: "overview: decision rows keep the queue order and show age, task and recommendation",
+  },
+  {
+    id: "P3",
+    file: "mods/sara/core/overview.js",
+    find: 'if (s.waiting === "asked") ids.add("answer");',
+    replace: 'ids.add("answer");',
+    test: "test/overview.test.mjs",
+    name: "overview: row actions follow the row's reasons",
+  },
+  {
+    id: "R1",
+    file: "mods/sara/roles/overview/decisions.js",
+    find: "disabled: !onClick, onClick",
+    replace: "disabled: false, onClick",
+    test: "test/overview-view.test.mjs",
+    name: "overview view: a button is enabled exactly where answerAction gives a handler",
+  },
+  {
+    id: "R2",
+    file: "mods/sara/core/overview.js",
+    find: 'const program = s?.programName ?? s?.app ?? "session";',
+    replace: 'const program = s?.wfc?.message ?? s?.programName ?? s?.app ?? "session";',
+    test: "test/overview-view.test.mjs",
+    name: "overview view: a WFC message or action never reaches the render",
+  },
+  {
+    id: "R3",
+    file: "mods/sara/roles/overview/summary.js",
+    find: "...(s.unparsed > 0 ?",
+    replace: "...(s.unparsed > 1e9 ?",
+    test: "test/overview-view.test.mjs",
+    name: "overview view: the not-understood chip shows the count",
+  },
+];

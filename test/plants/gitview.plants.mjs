@@ -1,0 +1,208 @@
+// SA-21 planted defects (standard task): the Git report's verdicts and its query guard. Reviewers run this with
+// `node scripts/run-plants.mjs test/plants/gitview.plants.mjs`; implementers never do. Each plant must make the test it
+// names fail on its own assertion. rv-1 to rv-5 are the review's plants (they survived the first version); the rest were
+// added in fix round 1, one per fix.
+const CORE = "mods/sara/core/gitview.js";
+const HISTORY = "mods/sara/roles/git/history.js";
+const REFS = "mods/sara/roles/git/refs.js";
+const PURE = "test/gitview.test.mjs";
+const VIEW = "test/git-view.test.mjs";
+const MERGE_T = "gitview: a worktree is merged only when a merge of its head is in the default branch's history";
+const MERGE_VIEW_T = "git view: only a merge into the default branch labels a worktree";
+const MAIN_T = "git view: the main checkout is never removable, however its root is spelled";
+const REFS_T = 'git view: Refs show "3 not pushed", "no upstream" and "merged, removable" with its reason';
+
+export default [
+  {
+    id: "gitview-1 a worktree with uncommitted changes is called removable",
+    file: CORE,
+    find: '  if (row.dirty === true) return blocked("it has uncommitted changes");\n  if (row.dirty !== false) return blocked("uncommitted changes not checked");\n',
+    replace: "",
+    test: "test/gitview.test.mjs",
+    name: "gitview: dirty, locked and live-source worktrees are never removable",
+  },
+  {
+    id: "gitview-2 the default branch is called removable",
+    file: CORE,
+    find: '  if (row.branch && (row.branch === defaultBranch || row.branch === "main" || row.branch === "master")) return NEVER("default branch: never removable");\n',
+    replace: "",
+    test: "test/gitview.test.mjs",
+    name: "gitview: main never removable",
+  },
+  {
+    id: "gitview-3 a stale answer is kept",
+    file: CORE,
+    find: "  if (token !== chan(q, ch).token) return { stale: true, lost: false, value: null, reason: null };\n",
+    replace: "",
+    test: "test/git-view.test.mjs",
+    name: "git view: a stale answer is dropped",
+  },
+  {
+    id: "gitview-4 bidi overrides and isolates reach the screen",
+    file: CORE,
+    find: "const DROP = /[\\u0000-\\u001f\\u007f-\\u009f\\u202a-\\u202e\\u2066-\\u2069]/g;",
+    replace: "const DROP = /[\\u0000-\\u001f\\u007f-\\u009f]/g;",
+    test: "test/git-view.test.mjs",
+    name: "git view: a subject with ANSI and bidi controls is shown clean",
+  },
+  {
+    id: "rv-1 the view never marks the main checkout primary",
+    file: CORE,
+    find: "primary: i === 0 || trimSlash(w.path) === root,",
+    replace: "primary: false,",
+    test: VIEW,
+    name: MAIN_T,
+  },
+  {
+    id: "rv-2 U+2028 and U+2029 reach the screen",
+    file: CORE,
+    find: "const BREAKS = /[\\t\\n\\u000b\\u000c\\r\\u2028\\u2029]+/g;",
+    replace: "const BREAKS = /[\\t\\n\\u000b\\u000c\\r]+/g;",
+    test: PURE,
+    name: "gitview: cleanText turns U+2028 and U+2029 into spaces",
+  },
+  {
+    id: "rv-3 the view hands the verdict no merge evidence",
+    file: CORE,
+    find: "evidence: facts.evidence ?? null }),",
+    replace: "evidence: null }),",
+    test: VIEW,
+    name: REFS_T,
+  },
+  {
+    id: "rv-4 the Inspector and Overview never show a lost read",
+    file: HISTORY,
+    find: '  if (state === "lost") phase = "lost";\n',
+    replace: '  if (false) phase = "lost";\n',
+    test: VIEW,
+    name: "git view: Inspector and Overview show a lost read with Retry",
+  },
+  {
+    id: "rv-5 a checkout that cannot be read has no Retry",
+    file: "mods/sara/roles/git.js",
+    find: '\n        .child(button({ id: "sara-git-retry-load", label: "Retry", onClick: (_e, cx) => refresh(view, cx, t) }));',
+    replace: ";",
+    test: VIEW,
+    name: "git view: a repo that is not there says why, with Retry",
+  },
+  {
+    id: "B1 the main checkout is told by its path only",
+    file: CORE,
+    find: "primary: i === 0 || trimSlash(w.path) === root,",
+    replace: "primary: trimSlash(w.path) === root,",
+    test: VIEW,
+    name: MAIN_T,
+  },
+  {
+    id: "B1 the picker lists the main checkout twice",
+    file: "mods/sara/roles/git.js",
+    find: "    if (i > 0 && !w.bare && trimSlash(w.path) !== own) choices.push",
+    replace: "    if (!w.bare && trimSlash(w.path) !== own) choices.push",
+    test: VIEW,
+    name: MAIN_T,
+  },
+  {
+    id: "B2 the label comes from is-ancestor alone",
+    file: CORE,
+    find: "  if (!evidence.merges.has(row.head) || !setOf(merged).has(row.branch)) return NEVER(`no merge of it was found in the last ${evidence.window} commits of ${base}`);\n",
+    replace: "  if (!setOf(merged).has(row.branch)) return NEVER(null);\n",
+    test: PURE,
+    name: MERGE_T,
+  },
+  {
+    id: "B2 a head on the default branch's own history is told from one with no merge found",
+    file: CORE,
+    find: "  if (row.head && evidence.chain.has(row.head)) return NEVER(`on ${base}'s own history: no commits of its own`);\n",
+    replace: "",
+    test: VIEW,
+    name: MERGE_VIEW_T,
+  },
+  {
+    id: "B2 a new branch at a merged tip is labelled merged",
+    file: CORE,
+    find: '  if (row.twin) return NEVER("another branch is at the same commit: a merge of that branch is not a merge of this one");\n',
+    replace: "",
+    test: VIEW,
+    name: MERGE_VIEW_T,
+  },
+  {
+    id: "B3 the default branch's name is drawn raw on the Refs tab",
+    file: REFS,
+    find: 'Compared with ${base ? cleanText(base.name, 80) : "no main or master"}.',
+    replace: 'Compared with ${base ? base.name : "no main or master"}.',
+    test: VIEW,
+    name: "git view: a default branch named with control characters is cleaned on screen",
+  },
+  {
+    id: "B3 the default branch's name is raw in a reason",
+    file: CORE,
+    find: "  const base = cleanText(defaultBranch, 80); // a branch name is repo text\n",
+    replace: "  const base = defaultBranch;\n",
+    test: PURE,
+    name: "gitview: the default branch's name is cleaned wherever a note or reason draws it",
+  },
+  {
+    id: "B4 the Herdr Changes button is enabled again",
+    file: "mods/sara/roles/git/changes.js",
+    find: 'label: "Open Herdr\'s Changes panel", disabled: true }))',
+    replace: 'label: "Open Herdr\'s Changes panel", onClick: () => view.host.run("layout.show", { id: "changes" }) }))',
+    test: VIEW,
+    name: "git view: Changes list staged, unstaged and untracked, with a capped diff and the Herdr button",
+  },
+  {
+    id: "M1 the commit feed is never trimmed",
+    file: HISTORY,
+    find: "  while (FEED.size > FEED_MAX) FEED.delete(FEED.keys().next().value);\n",
+    replace: "",
+    test: VIEW,
+    name: "git view: the shared commit feed keeps at most 16 checkouts, dropping the oldest",
+  },
+  {
+    id: "M2 the last read's facts stay when a new read starts",
+    file: REFS,
+    find: '  s.wt = null;\n  const heard = alive(view, "wt", token);',
+    replace: '  const heard = alive(view, "wt", token);',
+    test: VIEW,
+    name: "git view: a label comes only from the current read's facts",
+  },
+  {
+    id: "M3 the lost clock is never reset by an answer",
+    file: HISTORY,
+    find: "  touchQuery(view.s.q, ch, token, view.host.now());\n",
+    replace: "",
+    test: VIEW,
+    name: "git view: the lost clock counts silence, not the whole read",
+  },
+  {
+    id: "M6 the reason drops the ignored-files words",
+    file: CORE,
+    find: "; ignored files (such as .env) are not checked`,",
+    replace: "`,",
+    test: PURE,
+    name: "gitview: merged worktree removable",
+  },
+  {
+    id: "M7 the branch count has no cap beside it",
+    file: REFS,
+    find: "`BRANCHES (${countText(branches.length, d.refs.truncated, LIST_CAPS.branches)})`",
+    replace: "`BRANCHES (${branches.length})`",
+    test: VIEW,
+    name: REFS_T,
+  },
+  {
+    id: "M8 a thrown error without a reason has no wording",
+    file: CORE,
+    find: '  failed: "git could not run", // an error that named no reason (settle)\n',
+    replace: "",
+    test: PURE,
+    name: "gitview: a thrown error without a reason reads 'git could not run'",
+  },
+  {
+    id: "Q1 the timer's load is skipped",
+    file: HISTORY,
+    find: "    feedLoad(view, cx, t.repo);\n",
+    replace: "",
+    test: VIEW,
+    name: "git view: the Inspector and the Overview load commits on their first timer tick and again when the task changes",
+  },
+];

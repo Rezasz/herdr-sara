@@ -1,0 +1,50 @@
+{
+  "id": "root",
+  "type": "column",
+  "titlebar": "none",
+  "traffic_lights": [16, 16],
+  "theme": "graphite",
+  "font": "Geist Mono",
+  "ui_font": "Geist",
+  "preview": "layouts/sara.svg",
+  "colors": { "chrome": "#080808", "background": "#080808", "accent": "#1667f2", "border": "#25355c" },
+  "background": "chrome",
+  "gap": 0,
+  "resizable": false,
+  "children": [
+    { "id": "sara-header", "type": "block", "size": { "px": 80 }, "window_drag": true,
+      "content": { "mod": "sara", "props": { "role": "header" } } },
+    { "id": "sara-body", "type": "row", "gap": 0, "resizable": true, "divider": { "width": 1, "color": "border" },
+      "children": [
+        { "id": "sara-wbs", "type": "block", "size": { "px": 240 }, "min": 56, "max": 320, "background": "chrome",
+          "content": { "mod": "sara", "props": { "role": "wbs" } } },
+        { "id": "sara-work", "type": "column", "gap": 0, "resizable": true, "min": 320,
+          "divider": { "width": 1, "color": "border" },
+          "children": [
+            { "id": "sara-views", "type": "stack", "min": 160, "active": "sara-overview",
+              "children": [
+                { "id": "sara-overview", "type": "block", "content": { "mod": "sara", "props": { "role": "overview" } } },
+                { "id": "sara-gantt", "type": "block", "content": { "mod": "sara", "props": { "role": "gantt" } } },
+                { "id": "sara-live", "type": "block", "content": { "mod": "sara", "props": { "role": "live" } } },
+                { "id": "sara-git", "type": "block", "content": { "mod": "sara", "props": { "role": "git" } } },
+                { "id": "sara-files", "type": "block", "content": { "mod": "sara", "props": { "role": "files" } } }
+              ] },
+            { "id": "sara-dock", "type": "column", "size": { "px": 240 }, "min": 120, "gap": 0, "resizable": false,
+              "background": "chrome",
+              "children": [
+                { "id": "sara-dockbar", "type": "block", "size": { "px": 34 },
+                  "content": { "mod": "sara", "props": { "role": "dock" } } },
+                { "id": "sara-terminal", "type": "block",
+                  "content": { "tab": "active",
+                    "pane": { "gap": 0, "radius": 0, "background": "#080808", "lone": true,
+                              "border": { "width": 0, "color": "border" },
+                              "focus": { "width": 1, "color": "accent" } } } }
+              ] }
+          ] },
+        { "id": "sara-inspector", "type": "block", "size": { "px": 300 }, "min": 260, "max": 380,
+          "content": { "mod": "sara", "props": { "role": "inspector" } } }
+      ] },
+    { "id": "sara-status", "type": "block", "size": { "px": 24 },
+      "content": { "mod": "sara", "props": { "role": "status" } } }
+  ]
+}

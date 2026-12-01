@@ -1,0 +1,19 @@
+{
+  "session_id": "d945855f-4a92-4b60-883d-48d98914e3b9",
+  "cwd": "/Users/owner",
+  "config_dir": "/Users/owner/.claude",
+  "transcript_path": "/Users/owner/.claude/projects/-Users-owner/d945855f-4a92-4b60-883d-48d98914e3b9.jsonl",
+  "claude_pid": 51607,
+  "tty": "ttys005",
+  "terminal_app": "/System/Applications/Utilities/Terminal.app",
+  "counted": true,
+  "state": "finished",
+  "kind": null,
+  "message": "<blanked>",
+  "action": "<blanked>",
+  "background": 0,
+  "background_ids": [],
+  "stopped": true,
+  "since": "2026-11-30T03:31:25+04:00",
+  "updated": "2026-11-30T03:34:31+04:00"
+}

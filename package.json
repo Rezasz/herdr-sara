@@ -1,0 +1,18 @@
+{
+  "name": "sara",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Sara: a Herdr Desktop workspace for supervising Claude Code builds",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node scripts/test.mjs",
+    "check": "node scripts/check.mjs",
+    "secret-scan": "node scripts/secret-scan.mjs test/fixtures mods/sara/data",
+    "install-sara": "node scripts/install.mjs",
+    "plants": "node scripts/run-plants.mjs"
+  }
+}

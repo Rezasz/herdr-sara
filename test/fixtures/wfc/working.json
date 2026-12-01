@@ -1,0 +1,25 @@
+{
+  "session_id": "68052013-7c30-4a9a-80f8-d3e42274921d",
+  "cwd": "/Users/owner/code/heron",
+  "config_dir": "/Users/owner/.claude-work",
+  "transcript_path": "/Users/owner/.claude-work/projects/-Users-owner-code-heron/68052013-7c30-4a9a-80f8-d3e42274921d.jsonl",
+  "claude_pid": 48213,
+  "tty": "ttys001",
+  "terminal_app": "/System/Applications/Utilities/Terminal.app",
+  "counted": true,
+  "state": "working",
+  "kind": null,
+  "message": "<blanked>",
+  "action": "<blanked>",
+  "background": 4,
+  "background_ids": [
+    "bdnk5dgq5",
+    "bnyuok60f",
+    "bzyrfhh1t",
+    "sl54wyrc3"
+  ],
+  "stopped": true,
+  "since": "2026-12-01T02:01:05+04:00",
+  "updated": "2026-12-01T06:09:34+04:00",
+  "waiting_agent": null
+}

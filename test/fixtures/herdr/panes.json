@@ -1,0 +1,122 @@
+[
+  {
+    "pane": "p67132a760408ef3ab26a3db790bf7069",
+    "terminal": "t1",
+    "tab": "tb273c298cdb61fc6897a3bde008bcbd02",
+    "title": "<blanked>",
+    "name": null,
+    "cwd": "/Users/owner/<blanked>",
+    "branch": null,
+    "status": null,
+    "app": null,
+    "program": {
+      "key": "shell",
+      "name": "sh",
+      "icon": "icons/shell.svg",
+      "tint": true,
+      "tile": "#16241a",
+      "color": "#4ec95f",
+      "shell": true,
+      "agent": false
+    },
+    "focused": false,
+    "zoomed": false,
+    "movable": false,
+    "scroll": {
+      "total": 22,
+      "offset": 0,
+      "len": 22,
+      "from_bottom": 0
+    }
+  },
+  {
+    "pane": "p8ad058454bff722eebf9aea692aff974",
+    "terminal": "t2",
+    "tab": "tb47f422014b9f6cd38a3391addfe5175c",
+    "title": "<blanked>",
+    "name": null,
+    "cwd": "/Users/owner/<blanked>",
+    "branch": null,
+    "status": null,
+    "app": null,
+    "program": {
+      "key": "shell",
+      "name": "zsh",
+      "icon": "icons/shell.svg",
+      "tint": true,
+      "tile": "#16241a",
+      "color": "#4ec95f",
+      "shell": true,
+      "agent": false
+    },
+    "focused": true,
+    "zoomed": false,
+    "movable": false,
+    "scroll": {
+      "total": 22,
+      "offset": 0,
+      "len": 22,
+      "from_bottom": 0
+    }
+  },
+  {
+    "pane": "p94178c024ec0b3e0df5b67dc25234a7f",
+    "terminal": "t3",
+    "tab": "tbf601b1e3303b7037aa4556608a72fea7",
+    "title": "t3",
+    "name": null,
+    "cwd": "/Users/owner/Developer/sara-local",
+    "branch": null,
+    "status": null,
+    "app": null,
+    "program": {
+      "key": "shell",
+      "name": "zsh",
+      "icon": "icons/shell.svg",
+      "tint": true,
+      "tile": "#16241a",
+      "color": "#4ec95f",
+      "shell": true,
+      "agent": false
+    },
+    "focused": false,
+    "zoomed": false,
+    "movable": false,
+    "scroll": {
+      "total": 40,
+      "offset": 0,
+      "len": 40,
+      "from_bottom": 0
+    }
+  },
+  {
+    "pane": "pc1b626277fa49b4cb7204d494c3f2979",
+    "terminal": "t5",
+    "tab": "tb63aa6d9ab03553295a0023ad0055d5a8",
+    "title": "t5",
+    "name": null,
+    "cwd": "/Users/owner/Developer/sara-local",
+    "branch": null,
+    "status": null,
+    "app": null,
+    "program": {
+      "key": "shell",
+      "name": "zsh",
+      "icon": "icons/shell.svg",
+      "tint": true,
+      "tile": "#16241a",
+      "color": "#4ec95f",
+      "shell": true,
+      "agent": false
+    },
+    "focused": false,
+    "zoomed": false,
+    "movable": false,
+    "scroll": {
+      "total": 40,
+      "offset": 0,
+      "len": 40,
+      "from_bottom": 0
+    }
+  }
+]

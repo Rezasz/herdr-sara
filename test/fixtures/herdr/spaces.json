@@ -1,0 +1,84 @@
+[
+  {
+    "id": "spfcc433ad4171df325e9cce18b3f7b285",
+    "index": 1,
+    "name": "~",
+    "named": false,
+    "folder": "/Users/owner",
+    "machine": null,
+    "branch": null,
+    "active": true,
+    "status": null,
+    "tabs": [
+      {
+        "id": "tb273c298cdb61fc6897a3bde008bcbd02",
+        "index": 1,
+        "name": "1",
+        "named": false,
+        "active": false,
+        "status": null,
+        "panes": 1,
+        "zoomed": false,
+        "settled": false,
+        "settled_at": null,
+        "changed_at": null,
+        "working_since": null
+      },
+      {
+        "id": "tb47f422014b9f6cd38a3391addfe5175c",
+        "index": 2,
+        "name": "Claude Code",
+        "named": true,
+        "active": true,
+        "status": null,
+        "panes": 1,
+        "zoomed": false,
+        "settled": false,
+        "settled_at": null,
+        "changed_at": null,
+        "working_since": null
+      }
+    ]
+  },
+  {
+    "id": "sp0ee816bbcefbe1c911fc2790bce4beb3",
+    "index": 2,
+    "name": "sara-o2-scratch",
+    "named": true,
+    "folder": "/Users/owner/Developer/sara-local",
+    "machine": null,
+    "branch": null,
+    "active": false,
+    "status": null,
+    "tabs": [
+      {
+        "id": "tbf601b1e3303b7037aa4556608a72fea7",
+        "index": 1,
+        "name": "1",
+        "named": false,
+        "active": true,
+        "status": null,
+        "panes": 1,
+        "zoomed": false,
+        "settled": false,
+        "settled_at": null,
+        "changed_at": null,
+        "working_since": null
+      },
+      {
+        "id": "tb63aa6d9ab03553295a0023ad0055d5a8",
+        "index": 2,
+        "name": "sara-o2-tab-7f3a",
+        "named": true,
+        "active": false,
+        "status": null,
+        "panes": 1,
+        "zoomed": false,
+        "settled": false,
+        "settled_at": null,
+        "changed_at": null,
+        "working_since": null
+      }
+    ]
+  }
+]

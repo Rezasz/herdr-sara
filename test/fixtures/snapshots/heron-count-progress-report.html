@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Heron Count progress report (invented test data)</title>
+</head>
+<body>
+  <header>
+    <h1>Heron Count: progress report</h1>
+    <p>Invented test data: Heron Count is not a real project.</p>
+    <span>Written <b>2026-12-01 04:59 +04</b></span>
+  </header>
+  <main>
+    <section id="summary">
+      <div class="kpis">
+        <div class="kpi"><span>Planned tasks done</span><b>66 of 78</b><small>85%. RD redesign 43, MD Migration Dashboard 15, MIG database move 8. Left: 5 to do, 2 blocked, 5 not planned.</small></div>
+        <div class="kpi"><span>Page types on the new design</span><b>6 live</b><small>Home, Chart Room, Maps, Explore, Regions, region pages. The about and legal pages still use the old design.</small></div>
+        <div class="kpi"><span>Unit and database tests</span><b>1,396 of 1,397</b><small>1 skipped on purpose. Pipeline: 164 of 164 unit, 141 integration.</small></div>
+        <div class="kpi"><span>Browser tests</span><b>844 passed</b><small>Two flaky under full load, and each passed alone. 410 pre-launch checks skipped.</small></div>
+        <div class="kpi"><span>Heaviest page script, homepage</span><b>152,604 B</b><small>Limit 180,000 B. The old site sent 198 KB on every page.</small></div>
+        <div class="kpi"><span>Pages sent to search engines</span><b>1,286</b><small>Core 38 · regions 64 · species 1,184. 211 thin species pages left out of the index.</small></div>
+        <div class="kpi"><span>Count records in the database</span><b>871,540</b><small>All seasons. Last 12 months: 96,212 new records from 140 survey sites.</small></div>
+        <div class="kpi"><span>Commits this year</span><b>318</b><small>Site 241, pipeline 77. 190 of them in the 28 Nov – 1 Dec build.</small></div>
+      </div>
+    </section>
+    <section id="goals">
+      <h2>Goals</h2>
+      <h3>Redesign goals</h3>
+      <div class="tbl"><table>
+        <thead><tr><th>Goal</th><th>Status</th><th>Where it stands</th></tr></thead>
+        <tbody>
+          <tr><td>1. Home is a live board: headline numbers, as-of date, filter bar and a chart band</td><td>Met</td><td>Live 29 Nov, then replaced on 1 Dec by the Migration Dashboard home; the board stays one click away.</td></tr>
+          <tr><td>2. Charts live in one room: one stage, 19 reports, smooth switches between them</td><td>Met</td><td>Chart Room live with 19 reports, compare, print, share links and PDF.</td></tr>
+          <tr><td>3. Maps come first: regions coloured by a chosen metric</td><td>Blocked</td><td>Maps live with the flyway map; the coloured region layer waits on the outline files (RD-20).</td></tr>
+          <tr><td>4. One filter bar (region, species, season) kept in the URL</td><td>Met</td><td>Live on the home, Chart Room, Maps and region pages.</td></tr>
+          <tr><td>5. Monthly count briefs with an archive and a feed</td><td>Not started</td><td>Part of M6 (RD-28). Needs the newsletter service set up to send them.</td></tr>
+          <tr><td>6. Every number carries its as-of date; small samples say so</td><td>Met</td><td>Every panel leads with its dates; "Updated after each count" sits under the title.</td></tr>
+          <tr><td>7. Faster than today on every route, WCAG 2.2 AA, works on a phone</td><td>Met</td><td>All six measured pages are under the 180,000 B script limit, and the accessibility scan is clean on each.</td></tr>
+        </tbody>
+      </table></div>
+      <h3>Migration Dashboard goals</h3>
+      <div class="tbl"><table>
+        <thead><tr><th>Goal</th><th>Status</th><th>Where it stands</th></tr></thead>
+        <tbody>
+          <tr><td>1. A dark palette site-wide: dark header, footer and tab bar, a dark home page and dark title bands</td><td>Met</td><td>Live 1 Dec 03:35 on every page, old pages included.</td></tr>
+          <tr><td>2. A dark migration dashboard on real counts: tiles, a chart and rankings, each with its date</td><td>Met</td><td>All seven panels live. Since 04:42 the home page is the dashboard.</td></tr>
+          <tr><td>3. Explore: a flyway estimator on real count data, run in the browser only</td><td>Met</td><td>Live at /explore and indexed.</td></tr>
+          <tr><td>4. Menu: Chart Room · Maps · Explore · Regions · About</td><td>Met</td><td>Live, with "Flyway map" as the Maps default.</td></tr>
+          <tr><td>5. Honest freshness: "Updated after each count", dates first</td><td>Met</td><td>The dashboard shows the date of the latest counts, not today's date.</td></tr>
+        </tbody>
+      </table></div>
+      <h3>Rules that must never break</h3>
+      <div class="tbl"><table>
+        <thead><tr><th>Goal</th><th>Status</th><th>Where it stands</th></tr></thead>
+        <tbody>
+          <tr><td>No figure on screen without its as-of date</td><td>Held</td><td>Browser tests check the date lines on every page type.</td></tr>
+          <tr><td>No copy claiming live, real-time or official data</td><td>Held</td><td>Copy sweep MD-13; the site names its sources and their dates.</td></tr>
+          <tr><td>No SQL built from request text</td><td>Held</td><td>Every request value is parsed to a closed list or a number before it reaches a query, and tests send hostile input.</td></tr>
+          <tr><td>No working URL lost</td><td>Held</td><td>64 old site addresses redirect once (301) to their new pages.</td></tr>
+          <tr><td>No animation that delays the main content or loops</td><td>Held</td><td>The hero title changes colour only, so the first paint is never held back.</td></tr>
+          <tr><td>The estimator never stores, sends or logs what you type</td><td>Held</td><td>It runs in the browser; a browser test checks that no request carries the inputs.</td></tr>
+          <tr><td>The live site changes only on your word</td><td>Held</td><td>Wave 1 (29 Nov), the dashboard (1 Dec) and the regions (1 Dec) each went live on your word.</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+    <section id="asks">
+      <h2>Your decisions</h2>
+      <ul class="asks">
+        <li><span>30 Nov</span><span><b>Search engine accounts.</b> Is the site verified with the search engines? Without that no search change can be measured.</span><span>verify the domain today and submit the sitemap.</span></li>
+        <li><span>30 Nov</span><span><b>Volunteer photo licence.</b> Which licence should photos sent with counts carry?</span><span>CC BY, so other bird projects can reuse them.</span></li>
+        <li><span>30 Nov</span><span><b>Count app offline mode.</b> Should the count app keep sightings on the phone until it has a signal?</span><span>yes; most reserves have no signal.</span></li>
+        <li><span>30 Nov</span><span><b>Report PDF branding.</b> New mark and "Heron Count" wordmark on every PDF page?</span><span>yes.</span></li>
+        <li><span>30 Nov</span><span><b>Data licence</b> for the derived tables (for example an open licence with attribution).</span><span>leave out until you decide.</span></li>
+        <li><span>30 Nov</span><span><b>Thin species pages.</b> 211 of 1,395 species with too few counts are left out of the index.</span><span>keep; object if you disagree.</span></li>
+        <li><span>30 Nov</span><span><b>Stray branch origin/redesign.</b> Created by mistake; my delete was refused.</span><span>delete it.</span></li>
+        <li><span>29 Nov</span><span><b>Weather data for Nov and Dec 2025.</b> Flyway figures rest on 10 of 12 months.</span><span>send the two months from the same export.</span></li>
+        <li><span>29 Nov</span><span><b>Framework upgrade</b> to the next minor release, for its faster builds.</span><span>yes, as the next change.</span></li>
+        <li><span>29 Nov</span><span><b>Impossible counts.</b> Keep them as records but never chart them? A count above a site's capacity stays out of every average.</span><span>approve these cut-offs.</span></li>
+        <li><span>29 Nov</span><span><b>Marsh Point's −38.5% drop.</b> Its peak is two high months in a row; the drop is real.</span><span>treat as real unless you know otherwise.</span></li>
+        <li><span>28 Nov</span><span><b>Map outlines (RD-20).</b> Approve two region-outline downloads from the national mapping portal, and their licence terms.</span><span>approve both downloads.</span></li>
+        <li><span>28 Nov</span><span><b>The old server.</b> Backed up, timers off.</span><span>delete it when convenient.</span></li>
+        <li><span>Earlier</span><span><b>Name the volunteers</b> on the credits page, or list their sites only?</span><span>sites only, unless each volunteer agrees.</span></li>
+      </ul>
+    </section>
+    <section id="log">
+      <h2>Build log</h2>
+      <ol class="log">
+        <li><time>00:08–02:46</time> Migration Dashboard built in parallel: colours, header and footer, dashboard panels, estimator, flyway map, title bands (MD-1 to MD-15).</li>
+        <li><time>02:02</time> Per-task reviews dropped for one whole-branch review at the end, to finish before the morning.</li>
+        <li><time>03:26</time> Whole-branch review fixes in; full check passed; pushed behind the flag (MD-11).</li>
+        <li><time>03:35</time> Migration Dashboard live for every visitor, on your word.</li>
+        <li><time>03:50</time> /regions and every region page live on the new design (RD-54), on your word.</li>
+        <li><time>04:27</time> Unknown region addresses keep the new header; Chart Room no longer jumps when a chart loads.</li>
+        <li><time>04:42</time> The home page opens on the latest count, with the season's totals on a dark band.</li>
+        <li><time>04:49</time> Species stays the default, and a line now names everything the counts cover.</li>
+        <li><time>04:59</time> Under the title: "Covers every survey: species, sites, weather and wetland cover."</li>
+        <li><time>04:58</time> November count files received: 12,480 counts and 3,150 weather records, loaded and checked.</li>
+      </ol>
+    </section>
+    <section id="quality">
+      <h2>Quality</h2>
+      <div class="tbl"><table>
+        <thead><tr><th>Page</th><th>Blocking script</th><th>Limit</th><th>Shift</th></tr></thead>
+        <tbody>
+          <tr><td>/ (Migration Dashboard)</td><td>152,604 B</td><td>180,000 B</td><td>0.0000</td></tr>
+          <tr><td>/charts</td><td>171,940 B</td><td>180,000 B</td><td>0.0000</td></tr>
+          <tr><td>/explore</td><td>166,310 B</td><td>180,000 B target 170,000</td><td>0.0000</td></tr>
+          <tr><td>/maps</td><td>169,022 B</td><td>180,000 B</td><td>0.0000</td></tr>
+          <tr><td>/regions</td><td>158,447 B</td><td>180,000 B</td><td>0.0000</td></tr>
+          <tr><td>/about (old page, new chrome)</td><td>149,915 B</td><td>180,000 B</td><td>0.0000</td></tr>
+        </tbody>
+      </table></div>
+      <div class="tbl"><table>
+        <thead><tr><th>Suite</th><th>Result</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>Website unit + database</td><td>1,396 / 1,397</td><td>1 skipped on purpose; 96 files</td></tr>
+          <tr><td>Website browser (desktop, phone, reduced motion)</td><td>844 passed</td><td>410 pre-launch checks skipped. Two flaky under full load; each passed alone.</td></tr>
+          <tr><td>Pipeline unit</td><td>164 / 164</td><td>29 Nov</td></tr>
+          <tr><td>Pipeline integration</td><td>141 passed</td><td>Real Postgres, 28 Nov</td></tr>
+          <tr><td>Database rules (row access)</td><td>58 / 58</td><td>29 Nov</td></tr>
+          <tr><td>Production report API</td><td>19 / 19</td><td>Before Wave 1; warm p95 188 ms.</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+    <section id="remaining">
+      <h2>Remaining</h2>
+      <div class="tbl"><table>
+        <thead><tr><th>Task</th><th>Status</th><th>What it is</th><th>Waiting on</th></tr></thead>
+        <tbody>
+          <tr><td>MD-12</td><td>Due ≥ 8 Dec</td><td>Delete the old homepage board, its styles and the dashboard flag once the new home has run a week without a rollback.</td><td>Time</td></tr>
+          <tr><td>RD-55</td><td>To do</td><td>Internal links: ranking cells link to region dashboards, and each region links to its flyway.</td><td>Nothing</td></tr>
+          <tr><td>RD-25</td><td>To do</td><td>Species pages on the new design.</td><td>Nothing</td></tr>
+          <tr><td>RD-26</td><td>To do</td><td>Check a species against its region's averages on the new design.</td><td>Nothing</td></tr>
+          <tr><td>RD-27</td><td>To do</td><td>Index page: three summary indices.</td><td>Nothing</td></tr>
+          <tr><td>RD-29</td><td>To do</td><td>About, legal and sign-in pages on the new design.</td><td>What sign-in should unlock</td></tr>
+          <tr><td>RD-28</td><td>To do</td><td>Monthly count briefs with an archive.</td><td>Newsletter service setup</td></tr>
+          <tr><td>RD-18</td><td>Deferred</td><td>Tile-to-chart animation and an outlook tile.</td><td>Your go-ahead (cut for time)</td></tr>
+          <tr><td>RD-20, RD-21</td><td>Blocked</td><td>Region outlines and the coloured map.</td><td>Two outline downloads + licence terms</td></tr>
+          <tr><td>RD-30</td><td>To do</td><td>Wave 3: switch the last old pages to the new design.</td><td>Your word to go live</td></tr>
+          <tr><td>RD-31</td><td>To do</td><td>Final cleanup: delete the old pages, styles and redirects once Wave 3 has run a week.</td><td>Wave 3</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+    <section id="risks">
+      <h2>Risks</h2>
+      <div class="tbl"><table>
+        <thead><tr><th>Item</th><th>Effect</th><th>Next step</th></tr></thead>
+        <tbody>
+          <tr><td>Weather data for 10 of 12 months</td><td>Flyway figures miss Nov–Dec 2025.</td><td>Your two missing months.</td></tr>
+          <tr><td>Species averages stop at 2025</td><td>A 2026 field is blank in most source rows.</td><td>RD-26.</td></tr>
+          <tr><td>Duplicate sightings from two apps</td><td>Counts entered in both the app and the web form appear twice.</td><td>De-duplicate by observer, site and minute.</td></tr>
+          <tr><td>Map tiles stop at zoom 14</td><td>The free tile plan blurs the reserve maps up close.</td><td>Ask the tile provider for a research plan.</td></tr>
+          <tr><td>Old CSV exports lack a header row</td><td>Exports made before May open without column names.</td><td>Re-export them from the archive.</td></tr>
+          <tr><td>Region pages' date line on phones</td><td>The same long line that wrapped in the Chart Room.</td><td>Same fix as the Chart Room.</td></tr>
+          <tr><td>Night counts lack a moon phase</td><td>Owl surveys cannot be compared across months without it.</td><td>Add a moon-phase column to the count form.</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+  </main>
+  <script>
+const TASKS = [["RD-1", "Route groups, v2 rewrites, preview cookie, browser test harness", "done", "2026-11-28 06:32", "2026-11-28 06:48", "frontend"],
+  ["RD-2", "Design tokens, type scale, base styles, contrast check", "done", "2026-11-28 06:49", "2026-11-28 07:02", "frontend"],
+  ["RD-3", "Chart wrapper + shared option helpers", "done", "2026-11-28 07:02", "2026-11-28 07:31", "frontend"],
+  ["RD-4", "Stat tile, count-up, sparkline, empty and error states", "done", "2026-11-28 07:31", "2026-11-28 07:45", "frontend"],
+  ["RD-5", "Header, command palette, footer, phone tab bar", "done", "2026-11-28 07:47", "2026-11-28 08:11", "frontend"],
+  ["RD-6", "Filter bar with its state kept in the URL", "done", "2026-11-28 08:11", "2026-11-28 08:32", "frontend"],
+  ["RD-7", "Page budgets, reduced-motion checks, accessibility scan, style guide page", "done", "2026-11-28 08:31", "2026-11-28 09:33", "frontend"],
+  ["RD-8", "Backend: survey regions and their names", "done", "2026-11-28 06:43", "2026-11-28 07:58", "both"],
+  ["RD-32", "Backend data: survey site name list (CSV)", "done", "2026-11-28 08:00", "2026-11-28 08:30", "both"],
+  ["RD-33", "Backend: species and season summary views", "done", "2026-11-28 08:00", "2026-11-28 09:30", "both"],
+  ["RD-34", "Backend: wetlands and hide locations", "done", "2026-11-28 12:10", "2026-11-28 13:42", "both"],
+  ["RD-9", "Backend: read-only report role with a 5 s query limit", "done", "2026-11-28 09:33", "2026-11-28 11:10", "both"],
+  ["RD-10", "Report catalogue v2, named parameters, region index, 5 species-trend reports", "done", "2026-11-28 09:34", "2026-11-28 11:10", "frontend"],
+  ["RD-35", "Catalogue: weather against flyway timing + region rankings (6 reports)", "done", "2026-11-28 10:13", "2026-11-28 11:16", "frontend"],
+  ["RD-36", "Catalogue: trends, breeding success, comparisons, tables, outlooks (7 reports)", "done", "2026-11-28 10:13", "2026-11-28 11:16", "frontend"],
+  ["RD-11", "Reports API, data cache, refresh signal, server-side region labels", "done", "2026-11-28 11:16", "2026-11-28 12:19", "frontend"],
+  ["RD-12", "Chart Room route, report list, search, keyboard shortcuts, server-rendered header", "done", "2026-11-28 12:19", "2026-11-28 13:09", "frontend"],
+  ["RD-13", "Persistent stage, per-report charts, smooth switches, prefetch", "done", "2026-11-28 13:10", "2026-11-28 15:55", "frontend"],
+  ["RD-14", "Table view, print, share links, preview images, dataset metadata", "done", "2026-11-28 15:55", "2026-11-28 16:42", "frontend"],
+  ["RD-15", "Pin and compare up to 3 reports", "done", "2026-11-28 16:44", "2026-11-29 03:29", "frontend"],
+  ["RD-41", "Split the chart engine into smaller chunks and count the bytes of each", "done", "2026-11-28 19:21", "2026-11-29 03:29", "frontend"],
+  ["RD-42", "Flaky contrast check on the header sign-in link under reduced motion", "done", "2026-11-28 19:45", "2026-11-29 03:29", "frontend"],
+  ["RD-43", "Flaky browser test: paint-time rounding in the first-render checks", "done", "2026-11-28 20:05", "2026-11-29 03:29", "frontend"],
+  ["RD-44", "Flaky compare test under load: the intro box settles late", "done", "2026-11-28 21:47", "2026-11-29 03:29", "frontend"],
+  ["RD-45", "Thin chart-engine entry: compile, core and parts load separately", "done", "2026-11-29 02:45", "2026-11-29 03:29", "frontend"],
+  ["RD-16", "Phone report sheet, previous and next (lean, in RD-46: no swipe)", "done", "2026-11-29 03:59", "2026-11-29 04:25", "frontend"],
+  ["RD-37", "Backend: month-to-date summary + rolling 12-month view", "done", "2026-11-28 13:43", "2026-11-28 14:49", "both"],
+  ["RD-40", "Catalogue: wetland cover per site (est.), the 19th report", "done", "2026-11-28 15:55", "2026-11-28 16:42", "frontend"],
+  ["RD-17", "Board tiles + month-to-date strip from one server query", "done", "2026-11-28 16:44", "2026-11-28 17:49", "frontend"],
+  ["RD-18", "Tile-to-chart transition, 12-month outlook tile (deferred: cut for time)", "todo", "", "", "frontend"],
+  ["RD-38", "v2 header, footer and tab bar on legacy pages (in RD-46)", "done", "2026-11-29 03:59", "2026-11-29 04:25", "frontend"],
+  ["RD-39", "v2 sign-up box for Wave 1 (replaced: the legacy box is reused, RD-46; not planned)", "todo", "", "", "frontend"],
+  ["RD-19", "Methodology page, indexing, sitemap, Wave 1 switch (lean, in RD-46)", "done", "2026-11-29 03:59", "2026-11-29 04:56", "frontend"],
+  ["RD-46", "Wave 1 finish (lean): phone sheet, header and footer everywhere, switch the home page", "done", "2026-11-29 03:59", "2026-11-29 04:56", "frontend"],
+  ["RD-47", "Maps v2: explore by region (pick a metric for the heat map) + compare mode", "done", "2026-11-29 03:59", "2026-11-29 04:53", "frontend"],
+  ["RD-48", "Home chart band \"Two seasons\" (2 tabs, no autoplay)", "done", "2026-11-29 21:12", "2026-11-29 22:27", "frontend"],
+  ["RD-20", "Region outline spike + join gate", "blocked", "", "", "frontend"],
+  ["RD-21", "Choropleth + metric switch (Wave 2b, needs RD-20)", "blocked", "", "", "frontend"],
+  ["RD-22", "Region panel / bottom sheet (superseded by RD-47's region panel)", "done", "", "2026-11-30 15:58", "frontend"],
+  ["RD-23", "Regions index dashboard `/v2/regions`", "done", "2026-11-30 16:48", "2026-11-30 18:22", "frontend"],
+  ["RD-24", "Region detail dashboard `/v2/regions/[slug]`", "done", "2026-11-30 18:22", "2026-11-30 20:25", "frontend"],
+  ["RD-25..31", "M6 rest + Wave 3 (the owner pushes) + cleanup", "todo", "", "", "frontend"],
+  ["RD-49", "Search head fixes: titles, canonical links, structured data, dated summary lines", "done", "2026-11-30 14:14", "2026-11-30 15:47", "frontend"],
+  ["RD-51", "PDF spike + gate: server-side chart SVG and a dark PDF route", "done", "2026-11-30 14:14", "2026-11-30 14:38", "frontend"],
+  ["RD-50", "Sitemap index with true last-modified dates; thin pages left out of the index", "done", "2026-11-30 14:38", "2026-11-30 15:47", "frontend"],
+  ["RD-52", "Designed PDF + Chart Room \"Download PDF\" link (after the RD-51 gate)", "done", "2026-11-30 15:26", "2026-11-30 16:30", "frontend"],
+  ["RD-53", "Regions-index SQL (security review)", "done", "2026-11-30 15:59", "2026-11-30 16:47", "frontend"],
+  ["RD-54", "Wave 2a switch `/regions`, `/regions/:slug` (the owner pushes)", "done", "2026-11-30 20:25", "2026-11-30 22:35", "frontend"],
+  ["MD-1", "Palette tokens, dashboard flag and dashboard cookie (security)", "done", "2026-11-30 23:05", "2026-12-01 00:08", "frontend"],
+  ["MD-4", "Dashboard data layer", "done", "2026-11-30 23:05", "2026-11-30 23:29", "frontend"],
+  ["MD-7", "Flyway estimator model and CSV", "done", "2026-11-30 23:05", "2026-11-30 23:17", "frontend"],
+  ["MD-13", "Copy sweep + weekly freshness line (ships live)", "done", "2026-11-30 23:05", "2026-11-30 23:25", "frontend"],
+  ["MD-14", "Refresh the cache on new data", "done", "2026-11-30 23:26", "2026-12-01 00:03", "frontend"],
+  ["MD-2", "Shell: header, menu, tab bar, footer, title band", "done", "2026-12-01 00:08", "2026-12-01 02:07", "frontend"],
+  ["MD-3", "Chart, tile, PDF and preview-image palette", "done", "2026-12-01 00:08", "2026-12-01 02:02", "frontend"],
+  ["MD-8a", "Explore by region, server side", "done", "2026-12-01 02:07", "2026-12-01 02:25", "frontend"],
+  ["MD-5", "Dashboard UI 1", "done", "2026-12-01 02:02", "2026-12-01 02:21", "frontend"],
+  ["MD-8b", "Estimator client island", "done", "2026-12-01 02:25", "2026-12-01 02:46", "frontend"],
+  ["MD-9", "Maps: flyway map", "done", "2026-12-01 02:25", "2026-12-01 02:30", "frontend"],
+  ["MD-6", "Dashboard UI 2", "done", "2026-12-01 02:02", "2026-12-01 02:32", "frontend"],
+  ["MD-15", "Inner-page title bands", "done", "2026-12-01 02:30", "2026-12-01 02:46", "frontend"],
+  ["MD-10", "Switch wiring", "done", "2026-12-01 02:54", "2026-12-01 02:54", "frontend"],
+  ["MD-11", "Gate, push the dark theme", "done", "2026-12-01 02:54", "2026-12-01 03:26", "frontend"],
+  ["MD-12", "Cleanup at least 7 days after the switch", "todo", "", "", "frontend"],
+  ["RD-55", "Internal links: ranking cells to region dashboards; region to flyway", "todo", "", "", "frontend"],
+  ["MIG-1", "Rebuild the count database from the survey CSVs (Postgres 17)", "done", "2026-11-28 01:30", "2026-11-28 04:48", "backend"],
+  ["MIG-2", "Jobs + `/v1` API as containers; a scheduler replaces the old timers", "done", "2026-11-28 04:52", "2026-11-28 04:59", "backend"],
+  ["MIG-3", "Nightly encrypted backup off site + a restore test", "done", "2026-11-28 04:59", "2026-11-28 05:04", "backend"],
+  ["MIG-4", "Full backup of the old server before it is retired", "done", "2026-11-28 05:06", "2026-11-28 05:25", "backend"],
+  ["MIG-5", "Frontend fixes + new database client (branch `feat/new-db`)", "done", "2026-11-28 05:07", "2026-11-28 22:32", "backend"],
+  ["MIG-6", "Go-live: DNS, hosting environment, pushes, acceptance list", "done", "2026-11-28 20:31", "2026-11-28 22:32", "backend"],
+  ["MIG-7", "Retire the old server (stop and disable its services)", "done", "", "2026-11-28 22:32", "backend"],
+  ["MIG-8", "Harden the legacy report SQL before go-live", "done", "2026-11-28 11:16", "2026-11-28 12:10", "backend"]];
+const GROUPS = [
+  ["Database move (MIG)", (id) => id.startsWith("MIG-")],
+  ["M1 · Foundations", (id) => /^RD-[1-7]$/.test(id)],
+  ["M2 · Data", (id) => ["RD-8","RD-32","RD-33","RD-34","RD-9","RD-10","RD-35","RD-36","RD-11","RD-37","RD-40"].includes(id)],
+  ["M3 · Chart Room", (id) => ["RD-12","RD-13","RD-14","RD-15","RD-41","RD-42","RD-43","RD-44","RD-45","RD-16"].includes(id)],
+  ["M4 · Home + Wave 1", (id) => ["RD-17","RD-38","RD-19","RD-46","RD-48"].includes(id)],
+  ["M5 · Maps and regions", (id) => ["RD-47","RD-23","RD-24","RD-53","RD-54"].includes(id)],
+  ["Search and PDF", (id) => ["RD-49","RD-51","RD-50","RD-52"].includes(id)],
+  ["M6 · Migration Dashboard (MD)", (id) => id.startsWith("MD-")],
+];
+const EVENTS = [
+  ["2026-11-28 22:32", "Count database live"],
+  ["2026-11-29 05:10", "Wave 1 live"],
+  ["2026-11-30 14:35", "Search and PDF live"],
+  ["2026-11-30 22:22", "Dashboard design signed off"],
+  ["2026-12-01 03:35", "Dashboard and regions live"],
+];
+function yearRows() {
+  const rows = [
+    ["web", "Site v1: species pages, maps, region index, search", "2026-02-04", "2026-02-09"],
+    ["web", "Home page stories, spring report, species search", "2026-04-08", "2026-05-13"],
+    ["web", "Accounts: sign-in for saved views", "2026-06-03", "2026-06-03"],
+    ["web", "Reports hub, legal pages", "2026-06-28", "2026-06-29"],
+    ["web", "Newsletter sign-up box, mailing list sync", "2026-07-13", "2026-07-14"],
+    ["web", "Build hardening, volunteer section", "2026-07-28", "2026-07-28"],
+    ["web", "Redesign M1–M5: Wave 1 + regions live", "2026-11-28", "2026-12-01"],
+    ["web", "Migration Dashboard: live 1 Dec", "2026-11-30", "2026-12-01"],
+    ["data", "Count import pipeline v1", "2026-02-06", "2026-02-06"],
+    ["data", "Pipeline fixes: loader, parsers", "2026-04-06", "2026-04-06"],
+    ["data", "Site lookup API /v1", "2026-06-09", "2026-06-10"],
+    ["data", "Partner count feed", "2026-06-29", "2026-06-29"],
+    ["event", "Accessibility audit by an outside team", "2026-08-05", "2026-08-05"],
+    ["data", "Database moved to the new host", "2026-11-28", "2026-11-28"],
+    ["data", "Redesign data layer: regions, summaries, report API", "2026-11-28", "2026-11-29"],
+    ["plan", "MD-12 tidy-up (from the earliest start)", "2026-12-08", "2026-12-10"],
+  ];
+  return rows;
+}
+  </script>
+</body>
+</html>

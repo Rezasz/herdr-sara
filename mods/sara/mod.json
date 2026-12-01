@@ -1,0 +1,8 @@
+{
+  "place": "none",
+  "focusable": true,
+  "palette": [
+    { "title": "Sara: expand the terminal dock", "command": "sara.expand", "words": "dock terminal fill maximize" },
+    { "title": "Sara: restore the terminal dock", "command": "sara.restore", "words": "dock terminal views minimize" }
+  ]
+}

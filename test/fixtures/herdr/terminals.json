@@ -1,0 +1,230 @@
+[
+  {
+    "address": "t1",
+    "argv": [
+      "<blanked>"
+    ],
+    "cols": 160,
+    "created_ms": 1795990297168,
+    "cwd": "/Users/owner/<blanked>",
+    "die_with_parent": false,
+    "exit_code": null,
+    "finished_ms": null,
+    "foreground": {
+      "argv": [
+        "<blanked>"
+      ],
+      "cwd": "/Users/owner/<blanked>",
+      "name": "bash",
+      "pid": 13786
+    },
+    "identity": "ghostty",
+    "keep": true,
+    "labels": {
+      "herdr.seen": "0",
+      "herdr.space": "spfcc433ad4171df325e9cce18b3f7b285",
+      "herdr.tab": "tb273c298cdb61fc6897a3bde008bcbd02",
+      "where": "<blanked>"
+    },
+    "name": null,
+    "notify": true,
+    "parent": null,
+    "pid": 66864,
+    "reason": null,
+    "reported": false,
+    "rm": false,
+    "rows": 22,
+    "screen": "exact",
+    "signal": null,
+    "state": "live",
+    "turn": 0,
+    "status_ms": null,
+    "template": null,
+    "title": "",
+    "status": null,
+    "program": {
+      "key": "shell",
+      "name": "sh",
+      "icon": "icons/shell.svg",
+      "tint": true,
+      "tile": "#16241a",
+      "color": "#4ec95f",
+      "shell": true,
+      "agent": false
+    },
+    "report": null,
+    "selection": null
+  },
+  {
+    "address": "t2",
+    "argv": [
+      "<blanked>"
+    ],
+    "cols": 160,
+    "created_ms": 1796083595864,
+    "cwd": "/Users/owner/<blanked>",
+    "die_with_parent": false,
+    "exit_code": null,
+    "finished_ms": null,
+    "foreground": {
+      "argv": [
+        "<blanked>"
+      ],
+      "cwd": "/Users/owner/<blanked>",
+      "name": "zsh",
+      "pid": 13944
+    },
+    "identity": "ghostty",
+    "keep": true,
+    "labels": {
+      "herdr.seen": "1",
+      "herdr.space": "spfcc433ad4171df325e9cce18b3f7b285",
+      "herdr.tab": "tb47f422014b9f6cd38a3391addfe5175c",
+      "where": "<blanked>"
+    },
+    "name": null,
+    "notify": true,
+    "parent": null,
+    "pid": 13944,
+    "reason": null,
+    "reported": true,
+    "rm": false,
+    "rows": 22,
+    "screen": "exact",
+    "signal": null,
+    "state": "live",
+    "turn": 2,
+    "status_ms": 1796083757267,
+    "template": null,
+    "title": "",
+    "status": null,
+    "program": {
+      "key": "shell",
+      "name": "zsh",
+      "icon": "icons/shell.svg",
+      "tint": true,
+      "tile": "#16241a",
+      "color": "#4ec95f",
+      "shell": true,
+      "agent": false
+    },
+    "report": null,
+    "selection": null
+  },
+  {
+    "address": "t3",
+    "argv": [
+      "/bin/zsh",
+      "-l"
+    ],
+    "cols": 120,
+    "created_ms": 1796095859721,
+    "cwd": "/Users/owner/Developer/sara-local",
+    "die_with_parent": false,
+    "exit_code": null,
+    "finished_ms": null,
+    "identity": "ghostty",
+    "keep": true,
+    "labels": {
+      "herdr.seen": "0",
+      "herdr.space": "sp0ee816bbcefbe1c911fc2790bce4beb3",
+      "herdr.tab": "tbf601b1e3303b7037aa4556608a72fea7",
+      "where": "sara-o2-scratch / 1"
+    },
+    "name": null,
+    "notify": true,
+    "parent": null,
+    "pid": 44570,
+    "reason": null,
+    "reported": false,
+    "rm": false,
+    "rows": 40,
+    "screen": "exact",
+    "signal": null,
+    "state": "live",
+    "foreground": {
+      "argv": [
+        "/bin/zsh",
+        "-l"
+      ],
+      "cwd": "/Users/owner/Developer/sara-local",
+      "name": "zsh",
+      "pid": 44570
+    },
+    "status_ms": null,
+    "template": null,
+    "title": "",
+    "turn": 0,
+    "status": null,
+    "program": {
+      "key": "shell",
+      "name": "zsh",
+      "icon": "icons/shell.svg",
+      "tint": true,
+      "tile": "#16241a",
+      "color": "#4ec95f",
+      "shell": true,
+      "agent": false
+    },
+    "report": null,
+    "selection": null
+  },
+  {
+    "address": "t5",
+    "argv": [
+      "/bin/zsh",
+      "-l"
+    ],
+    "cols": 120,
+    "created_ms": 1796095875338,
+    "cwd": "/Users/owner/Developer/sara-local",
+    "die_with_parent": false,
+    "exit_code": null,
+    "finished_ms": null,
+    "identity": "ghostty",
+    "keep": true,
+    "labels": {
+      "herdr.seen": "0",
+      "herdr.space": "sp0ee816bbcefbe1c911fc2790bce4beb3",
+      "herdr.tab": "tb63aa6d9ab03553295a0023ad0055d5a8",
+      "where": "sara-o2-scratch / sara-o2-tab-7f3a"
+    },
+    "name": null,
+    "notify": true,
+    "parent": null,
+    "pid": 45004,
+    "reason": null,
+    "reported": false,
+    "rm": false,
+    "rows": 40,
+    "screen": "exact",
+    "signal": null,
+    "state": "live",
+    "foreground": {
+      "argv": [
+        "/bin/zsh",
+        "-l"
+      ],
+      "cwd": "/Users/owner/Developer/sara-local",
+      "name": "zsh",
+      "pid": 45004
+    },
+    "status_ms": null,
+    "template": null,
+    "title": "",
+    "turn": 0,
+    "status": null,
+    "program": {
+      "key": "shell",
+      "name": "zsh",
+      "icon": "icons/shell.svg",
+      "tint": true,
+      "tile": "#16241a",
+      "color": "#4ec95f",
+      "shell": true,
+      "agent": false
+    },
+    "report": null,
+    "selection": null
+  }
+]

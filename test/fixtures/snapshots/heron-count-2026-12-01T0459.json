@@ -1,0 +1,1386 @@
+{
+  "schema": "sara.snapshot/1",
+  "project": "heron-count",
+  "asOf": "2026-12-01T04:59+04:00",
+  "source": {
+    "file": "heron-count-progress-report.html",
+    "sha256": "354ecbd5768945a5811e05646d0e14b534516ec4018e5891f20c1e78d4bac508"
+  },
+  "tasks": [
+    {
+      "id": "RD-1",
+      "title": "Route groups, v2 rewrites, preview cookie, browser test harness",
+      "status": "done",
+      "started": "2026-11-28T06:32+04:00",
+      "finished": "2026-11-28T06:48+04:00",
+      "workstream": "frontend",
+      "group": "M1 · Foundations"
+    },
+    {
+      "id": "RD-2",
+      "title": "Design tokens, type scale, base styles, contrast check",
+      "status": "done",
+      "started": "2026-11-28T06:49+04:00",
+      "finished": "2026-11-28T07:02+04:00",
+      "workstream": "frontend",
+      "group": "M1 · Foundations"
+    },
+    {
+      "id": "RD-3",
+      "title": "Chart wrapper + shared option helpers",
+      "status": "done",
+      "started": "2026-11-28T07:02+04:00",
+      "finished": "2026-11-28T07:31+04:00",
+      "workstream": "frontend",
+      "group": "M1 · Foundations"
+    },
+    {
+      "id": "RD-4",
+      "title": "Stat tile, count-up, sparkline, empty and error states",
+      "status": "done",
+      "started": "2026-11-28T07:31+04:00",
+      "finished": "2026-11-28T07:45+04:00",
+      "workstream": "frontend",
+      "group": "M1 · Foundations"
+    },
+    {
+      "id": "RD-5",
+      "title": "Header, command palette, footer, phone tab bar",
+      "status": "done",
+      "started": "2026-11-28T07:47+04:00",
+      "finished": "2026-11-28T08:11+04:00",
+      "workstream": "frontend",
+      "group": "M1 · Foundations"
+    },
+    {
+      "id": "RD-6",
+      "title": "Filter bar with its state kept in the URL",
+      "status": "done",
+      "started": "2026-11-28T08:11+04:00",
+      "finished": "2026-11-28T08:32+04:00",
+      "workstream": "frontend",
+      "group": "M1 · Foundations"
+    },
+    {
+      "id": "RD-7",
+      "title": "Page budgets, reduced-motion checks, accessibility scan, style guide page",
+      "status": "done",
+      "started": "2026-11-28T08:31+04:00",
+      "finished": "2026-11-28T09:33+04:00",
+      "workstream": "frontend",
+      "group": "M1 · Foundations"
+    },
+    {
+      "id": "RD-8",
+      "title": "Backend: survey regions and their names",
+      "status": "done",
+      "started": "2026-11-28T06:43+04:00",
+      "finished": "2026-11-28T07:58+04:00",
+      "workstream": "both",
+      "group": "M2 · Data"
+    },
+    {
+      "id": "RD-32",
+      "title": "Backend data: survey site name list (CSV)",
+      "status": "done",
+      "started": "2026-11-28T08:00+04:00",
+      "finished": "2026-11-28T08:30+04:00",
+      "workstream": "both",
+      "group": "M2 · Data"
+    },
+    {
+      "id": "RD-33",
+      "title": "Backend: species and season summary views",
+      "status": "done",
+      "started": "2026-11-28T08:00+04:00",
+      "finished": "2026-11-28T09:30+04:00",
+      "workstream": "both",
+      "group": "M2 · Data"
+    },
+    {
+      "id": "RD-34",
+      "title": "Backend: wetlands and hide locations",
+      "status": "done",
+      "started": "2026-11-28T12:10+04:00",
+      "finished": "2026-11-28T13:42+04:00",
+      "workstream": "both",
+      "group": "M2 · Data"
+    },
+    {
+      "id": "RD-9",
+      "title": "Backend: read-only report role with a 5 s query limit",
+      "status": "done",
+      "started": "2026-11-28T09:33+04:00",
+      "finished": "2026-11-28T11:10+04:00",
+      "workstream": "both",
+      "group": "M2 · Data"
+    },
+    {
+      "id": "RD-10",
+      "title": "Report catalogue v2, named parameters, region index, 5 species-trend reports",
+      "status": "done",
+      "started": "2026-11-28T09:34+04:00",
+      "finished": "2026-11-28T11:10+04:00",
+      "workstream": "frontend",
+      "group": "M2 · Data"
+    },
+    {
+      "id": "RD-35",
+      "title": "Catalogue: weather against flyway timing + region rankings (6 reports)",
+      "status": "done",
+      "started": "2026-11-28T10:13+04:00",
+      "finished": "2026-11-28T11:16+04:00",
+      "workstream": "frontend",
+      "group": "M2 · Data"
+    },
+    {
+      "id": "RD-36",
+      "title": "Catalogue: trends, breeding success, comparisons, tables, outlooks (7 reports)",
+      "status": "done",
+      "started": "2026-11-28T10:13+04:00",
+      "finished": "2026-11-28T11:16+04:00",
+      "workstream": "frontend",
+      "group": "M2 · Data"
+    },
+    {
+      "id": "RD-11",
+      "title": "Reports API, data cache, refresh signal, server-side region labels",
+      "status": "done",
+      "started": "2026-11-28T11:16+04:00",
+      "finished": "2026-11-28T12:19+04:00",
+      "workstream": "frontend",
+      "group": "M2 · Data"
+    },
+    {
+      "id": "RD-12",
+      "title": "Chart Room route, report list, search, keyboard shortcuts, server-rendered header",
+      "status": "done",
+      "started": "2026-11-28T12:19+04:00",
+      "finished": "2026-11-28T13:09+04:00",
+      "workstream": "frontend",
+      "group": "M3 · Chart Room"
+    },
+    {
+      "id": "RD-13",
+      "title": "Persistent stage, per-report charts, smooth switches, prefetch",
+      "status": "done",
+      "started": "2026-11-28T13:10+04:00",
+      "finished": "2026-11-28T15:55+04:00",
+      "workstream": "frontend",
+      "group": "M3 · Chart Room"
+    },
+    {
+      "id": "RD-14",
+      "title": "Table view, print, share links, preview images, dataset metadata",
+      "status": "done",
+      "started": "2026-11-28T15:55+04:00",
+      "finished": "2026-11-28T16:42+04:00",
+      "workstream": "frontend",
+      "group": "M3 · Chart Room"
+    },
+    {
+      "id": "RD-15",
+      "title": "Pin and compare up to 3 reports",
+      "status": "done",
+      "started": "2026-11-28T16:44+04:00",
+      "finished": "2026-11-29T03:29+04:00",
+      "workstream": "frontend",
+      "group": "M3 · Chart Room"
+    },
+    {
+      "id": "RD-41",
+      "title": "Split the chart engine into smaller chunks and count the bytes of each",
+      "status": "done",
+      "started": "2026-11-28T19:21+04:00",
+      "finished": "2026-11-29T03:29+04:00",
+      "workstream": "frontend",
+      "group": "M3 · Chart Room"
+    },
+    {
+      "id": "RD-42",
+      "title": "Flaky contrast check on the header sign-in link under reduced motion",
+      "status": "done",
+      "started": "2026-11-28T19:45+04:00",
+      "finished": "2026-11-29T03:29+04:00",
+      "workstream": "frontend",
+      "group": "M3 · Chart Room"
+    },
+    {
+      "id": "RD-43",
+      "title": "Flaky browser test: paint-time rounding in the first-render checks",
+      "status": "done",
+      "started": "2026-11-28T20:05+04:00",
+      "finished": "2026-11-29T03:29+04:00",
+      "workstream": "frontend",
+      "group": "M3 · Chart Room"
+    },
+    {
+      "id": "RD-44",
+      "title": "Flaky compare test under load: the intro box settles late",
+      "status": "done",
+      "started": "2026-11-28T21:47+04:00",
+      "finished": "2026-11-29T03:29+04:00",
+      "workstream": "frontend",
+      "group": "M3 · Chart Room"
+    },
+    {
+      "id": "RD-45",
+      "title": "Thin chart-engine entry: compile, core and parts load separately",
+      "status": "done",
+      "started": "2026-11-29T02:45+04:00",
+      "finished": "2026-11-29T03:29+04:00",
+      "workstream": "frontend",
+      "group": "M3 · Chart Room"
+    },
+    {
+      "id": "RD-16",
+      "title": "Phone report sheet, previous and next (lean, in RD-46: no swipe)",
+      "status": "done",
+      "started": "2026-11-29T03:59+04:00",
+      "finished": "2026-11-29T04:25+04:00",
+      "workstream": "frontend",
+      "group": "M3 · Chart Room"
+    },
+    {
+      "id": "RD-37",
+      "title": "Backend: month-to-date summary + rolling 12-month view",
+      "status": "done",
+      "started": "2026-11-28T13:43+04:00",
+      "finished": "2026-11-28T14:49+04:00",
+      "workstream": "both",
+      "group": "M2 · Data"
+    },
+    {
+      "id": "RD-40",
+      "title": "Catalogue: wetland cover per site (est.), the 19th report",
+      "status": "done",
+      "started": "2026-11-28T15:55+04:00",
+      "finished": "2026-11-28T16:42+04:00",
+      "workstream": "frontend",
+      "group": "M2 · Data"
+    },
+    {
+      "id": "RD-17",
+      "title": "Board tiles + month-to-date strip from one server query",
+      "status": "done",
+      "started": "2026-11-28T16:44+04:00",
+      "finished": "2026-11-28T17:49+04:00",
+      "workstream": "frontend",
+      "group": "M4 · Home + Wave 1"
+    },
+    {
+      "id": "RD-18",
+      "title": "Tile-to-chart transition, 12-month outlook tile (deferred: cut for time)",
+      "status": "todo",
+      "started": null,
+      "finished": null,
+      "workstream": "frontend",
+      "group": null
+    },
+    {
+      "id": "RD-38",
+      "title": "v2 header, footer and tab bar on legacy pages (in RD-46)",
+      "status": "done",
+      "started": "2026-11-29T03:59+04:00",
+      "finished": "2026-11-29T04:25+04:00",
+      "workstream": "frontend",
+      "group": "M4 · Home + Wave 1"
+    },
+    {
+      "id": "RD-39",
+      "title": "v2 sign-up box for Wave 1 (replaced: the legacy box is reused, RD-46; not planned)",
+      "status": "todo",
+      "started": null,
+      "finished": null,
+      "workstream": "frontend",
+      "group": null
+    },
+    {
+      "id": "RD-19",
+      "title": "Methodology page, indexing, sitemap, Wave 1 switch (lean, in RD-46)",
+      "status": "done",
+      "started": "2026-11-29T03:59+04:00",
+      "finished": "2026-11-29T04:56+04:00",
+      "workstream": "frontend",
+      "group": "M4 · Home + Wave 1"
+    },
+    {
+      "id": "RD-46",
+      "title": "Wave 1 finish (lean): phone sheet, header and footer everywhere, switch the home page",
+      "status": "done",
+      "started": "2026-11-29T03:59+04:00",
+      "finished": "2026-11-29T04:56+04:00",
+      "workstream": "frontend",
+      "group": "M4 · Home + Wave 1"
+    },
+    {
+      "id": "RD-47",
+      "title": "Maps v2: explore by region (pick a metric for the heat map) + compare mode",
+      "status": "done",
+      "started": "2026-11-29T03:59+04:00",
+      "finished": "2026-11-29T04:53+04:00",
+      "workstream": "frontend",
+      "group": "M5 · Maps and regions"
+    },
+    {
+      "id": "RD-48",
+      "title": "Home chart band \"Two seasons\" (2 tabs, no autoplay)",
+      "status": "done",
+      "started": "2026-11-29T21:12+04:00",
+      "finished": "2026-11-29T22:27+04:00",
+      "workstream": "frontend",
+      "group": "M4 · Home + Wave 1"
+    },
+    {
+      "id": "RD-20",
+      "title": "Region outline spike + join gate",
+      "status": "blocked",
+      "started": null,
+      "finished": null,
+      "workstream": "frontend",
+      "group": null
+    },
+    {
+      "id": "RD-21",
+      "title": "Choropleth + metric switch (Wave 2b, needs RD-20)",
+      "status": "blocked",
+      "started": null,
+      "finished": null,
+      "workstream": "frontend",
+      "group": null
+    },
+    {
+      "id": "RD-22",
+      "title": "Region panel / bottom sheet (superseded by RD-47's region panel)",
+      "status": "done",
+      "started": null,
+      "finished": "2026-11-30T15:58+04:00",
+      "workstream": "frontend",
+      "group": null
+    },
+    {
+      "id": "RD-23",
+      "title": "Regions index dashboard `/v2/regions`",
+      "status": "done",
+      "started": "2026-11-30T16:48+04:00",
+      "finished": "2026-11-30T18:22+04:00",
+      "workstream": "frontend",
+      "group": "M5 · Maps and regions"
+    },
+    {
+      "id": "RD-24",
+      "title": "Region detail dashboard `/v2/regions/[slug]`",
+      "status": "done",
+      "started": "2026-11-30T18:22+04:00",
+      "finished": "2026-11-30T20:25+04:00",
+      "workstream": "frontend",
+      "group": "M5 · Maps and regions"
+    },
+    {
+      "id": "RD-25..31",
+      "title": "M6 rest + Wave 3 (the owner pushes) + cleanup",
+      "status": "todo",
+      "started": null,
+      "finished": null,
+      "workstream": "frontend",
+      "group": null
+    },
+    {
+      "id": "RD-49",
+      "title": "Search head fixes: titles, canonical links, structured data, dated summary lines",
+      "status": "done",
+      "started": "2026-11-30T14:14+04:00",
+      "finished": "2026-11-30T15:47+04:00",
+      "workstream": "frontend",
+      "group": "Search and PDF"
+    },
+    {
+      "id": "RD-51",
+      "title": "PDF spike + gate: server-side chart SVG and a dark PDF route",
+      "status": "done",
+      "started": "2026-11-30T14:14+04:00",
+      "finished": "2026-11-30T14:38+04:00",
+      "workstream": "frontend",
+      "group": "Search and PDF"
+    },
+    {
+      "id": "RD-50",
+      "title": "Sitemap index with true last-modified dates; thin pages left out of the index",
+      "status": "done",
+      "started": "2026-11-30T14:38+04:00",
+      "finished": "2026-11-30T15:47+04:00",
+      "workstream": "frontend",
+      "group": "Search and PDF"
+    },
+    {
+      "id": "RD-52",
+      "title": "Designed PDF + Chart Room \"Download PDF\" link (after the RD-51 gate)",
+      "status": "done",
+      "started": "2026-11-30T15:26+04:00",
+      "finished": "2026-11-30T16:30+04:00",
+      "workstream": "frontend",
+      "group": "Search and PDF"
+    },
+    {
+      "id": "RD-53",
+      "title": "Regions-index SQL (security review)",
+      "status": "done",
+      "started": "2026-11-30T15:59+04:00",
+      "finished": "2026-11-30T16:47+04:00",
+      "workstream": "frontend",
+      "group": "M5 · Maps and regions"
+    },
+    {
+      "id": "RD-54",
+      "title": "Wave 2a switch `/regions`, `/regions/:slug` (the owner pushes)",
+      "status": "done",
+      "started": "2026-11-30T20:25+04:00",
+      "finished": "2026-11-30T22:35+04:00",
+      "workstream": "frontend",
+      "group": "M5 · Maps and regions"
+    },
+    {
+      "id": "MD-1",
+      "title": "Palette tokens, dashboard flag and dashboard cookie (security)",
+      "status": "done",
+      "started": "2026-11-30T23:05+04:00",
+      "finished": "2026-12-01T00:08+04:00",
+      "workstream": "frontend",
+      "group": "M6 · Migration Dashboard (MD)"
+    },
+    {
+      "id": "MD-4",
+      "title": "Dashboard data layer",
+      "status": "done",
+      "started": "2026-11-30T23:05+04:00",
+      "finished": "2026-11-30T23:29+04:00",
+      "workstream": "frontend",
+      "group": "M6 · Migration Dashboard (MD)"
+    },
+    {
+      "id": "MD-7",
+      "title": "Flyway estimator model and CSV",
+      "status": "done",
+      "started": "2026-11-30T23:05+04:00",
+      "finished": "2026-11-30T23:17+04:00",
+      "workstream": "frontend",
+      "group": "M6 · Migration Dashboard (MD)"
+    },
+    {
+      "id": "MD-13",
+      "title": "Copy sweep + weekly freshness line (ships live)",
+      "status": "done",
+      "started": "2026-11-30T23:05+04:00",
+      "finished": "2026-11-30T23:25+04:00",
+      "workstream": "frontend",
+      "group": "M6 · Migration Dashboard (MD)"
+    },
+    {
+      "id": "MD-14",
+      "title": "Refresh the cache on new data",
+      "status": "done",
+      "started": "2026-11-30T23:26+04:00",
+      "finished": "2026-12-01T00:03+04:00",
+      "workstream": "frontend",
+      "group": "M6 · Migration Dashboard (MD)"
+    },
+    {
+      "id": "MD-2",
+      "title": "Shell: header, menu, tab bar, footer, title band",
+      "status": "done",
+      "started": "2026-12-01T00:08+04:00",
+      "finished": "2026-12-01T02:07+04:00",
+      "workstream": "frontend",
+      "group": "M6 · Migration Dashboard (MD)"
+    },
+    {
+      "id": "MD-3",
+      "title": "Chart, tile, PDF and preview-image palette",
+      "status": "done",
+      "started": "2026-12-01T00:08+04:00",
+      "finished": "2026-12-01T02:02+04:00",
+      "workstream": "frontend",
+      "group": "M6 · Migration Dashboard (MD)"
+    },
+    {
+      "id": "MD-8a",
+      "title": "Explore by region, server side",
+      "status": "done",
+      "started": "2026-12-01T02:07+04:00",
+      "finished": "2026-12-01T02:25+04:00",
+      "workstream": "frontend",
+      "group": "M6 · Migration Dashboard (MD)"
+    },
+    {
+      "id": "MD-5",
+      "title": "Dashboard UI 1",
+      "status": "done",
+      "started": "2026-12-01T02:02+04:00",
+      "finished": "2026-12-01T02:21+04:00",
+      "workstream": "frontend",
+      "group": "M6 · Migration Dashboard (MD)"
+    },
+    {
+      "id": "MD-8b",
+      "title": "Estimator client island",
+      "status": "done",
+      "started": "2026-12-01T02:25+04:00",
+      "finished": "2026-12-01T02:46+04:00",
+      "workstream": "frontend",
+      "group": "M6 · Migration Dashboard (MD)"
+    },
+    {
+      "id": "MD-9",
+      "title": "Maps: flyway map",
+      "status": "done",
+      "started": "2026-12-01T02:25+04:00",
+      "finished": "2026-12-01T02:30+04:00",
+      "workstream": "frontend",
+      "group": "M6 · Migration Dashboard (MD)"
+    },
+    {
+      "id": "MD-6",
+      "title": "Dashboard UI 2",
+      "status": "done",
+      "started": "2026-12-01T02:02+04:00",
+      "finished": "2026-12-01T02:32+04:00",
+      "workstream": "frontend",
+      "group": "M6 · Migration Dashboard (MD)"
+    },
+    {
+      "id": "MD-15",
+      "title": "Inner-page title bands",
+      "status": "done",
+      "started": "2026-12-01T02:30+04:00",
+      "finished": "2026-12-01T02:46+04:00",
+      "workstream": "frontend",
+      "group": "M6 · Migration Dashboard (MD)"
+    },
+    {
+      "id": "MD-10",
+      "title": "Switch wiring",
+      "status": "done",
+      "started": "2026-12-01T02:54+04:00",
+      "finished": "2026-12-01T02:54+04:00",
+      "workstream": "frontend",
+      "group": "M6 · Migration Dashboard (MD)"
+    },
+    {
+      "id": "MD-11",
+      "title": "Gate, push the dark theme",
+      "status": "done",
+      "started": "2026-12-01T02:54+04:00",
+      "finished": "2026-12-01T03:26+04:00",
+      "workstream": "frontend",
+      "group": "M6 · Migration Dashboard (MD)"
+    },
+    {
+      "id": "MD-12",
+      "title": "Cleanup at least 7 days after the switch",
+      "status": "todo",
+      "started": null,
+      "finished": null,
+      "workstream": "frontend",
+      "group": "M6 · Migration Dashboard (MD)"
+    },
+    {
+      "id": "RD-55",
+      "title": "Internal links: ranking cells to region dashboards; region to flyway",
+      "status": "todo",
+      "started": null,
+      "finished": null,
+      "workstream": "frontend",
+      "group": null
+    },
+    {
+      "id": "MIG-1",
+      "title": "Rebuild the count database from the survey CSVs (Postgres 17)",
+      "status": "done",
+      "started": "2026-11-28T01:30+04:00",
+      "finished": "2026-11-28T04:48+04:00",
+      "workstream": "backend",
+      "group": "Database move (MIG)"
+    },
+    {
+      "id": "MIG-2",
+      "title": "Jobs + `/v1` API as containers; a scheduler replaces the old timers",
+      "status": "done",
+      "started": "2026-11-28T04:52+04:00",
+      "finished": "2026-11-28T04:59+04:00",
+      "workstream": "backend",
+      "group": "Database move (MIG)"
+    },
+    {
+      "id": "MIG-3",
+      "title": "Nightly encrypted backup off site + a restore test",
+      "status": "done",
+      "started": "2026-11-28T04:59+04:00",
+      "finished": "2026-11-28T05:04+04:00",
+      "workstream": "backend",
+      "group": "Database move (MIG)"
+    },
+    {
+      "id": "MIG-4",
+      "title": "Full backup of the old server before it is retired",
+      "status": "done",
+      "started": "2026-11-28T05:06+04:00",
+      "finished": "2026-11-28T05:25+04:00",
+      "workstream": "backend",
+      "group": "Database move (MIG)"
+    },
+    {
+      "id": "MIG-5",
+      "title": "Frontend fixes + new database client (branch `feat/new-db`)",
+      "status": "done",
+      "started": "2026-11-28T05:07+04:00",
+      "finished": "2026-11-28T22:32+04:00",
+      "workstream": "backend",
+      "group": "Database move (MIG)"
+    },
+    {
+      "id": "MIG-6",
+      "title": "Go-live: DNS, hosting environment, pushes, acceptance list",
+      "status": "done",
+      "started": "2026-11-28T20:31+04:00",
+      "finished": "2026-11-28T22:32+04:00",
+      "workstream": "backend",
+      "group": "Database move (MIG)"
+    },
+    {
+      "id": "MIG-7",
+      "title": "Retire the old server (stop and disable its services)",
+      "status": "done",
+      "started": null,
+      "finished": "2026-11-28T22:32+04:00",
+      "workstream": "backend",
+      "group": "Database move (MIG)"
+    },
+    {
+      "id": "MIG-8",
+      "title": "Harden the legacy report SQL before go-live",
+      "status": "done",
+      "started": "2026-11-28T11:16+04:00",
+      "finished": "2026-11-28T12:10+04:00",
+      "workstream": "backend",
+      "group": "Database move (MIG)"
+    }
+  ],
+  "groups": [
+    {
+      "name": "Database move (MIG)",
+      "ids": [
+        "MIG-1",
+        "MIG-2",
+        "MIG-3",
+        "MIG-4",
+        "MIG-5",
+        "MIG-6",
+        "MIG-7",
+        "MIG-8"
+      ]
+    },
+    {
+      "name": "M1 · Foundations",
+      "ids": [
+        "RD-1",
+        "RD-2",
+        "RD-3",
+        "RD-4",
+        "RD-5",
+        "RD-6",
+        "RD-7"
+      ]
+    },
+    {
+      "name": "M2 · Data",
+      "ids": [
+        "RD-8",
+        "RD-32",
+        "RD-33",
+        "RD-34",
+        "RD-9",
+        "RD-10",
+        "RD-35",
+        "RD-36",
+        "RD-11",
+        "RD-37",
+        "RD-40"
+      ]
+    },
+    {
+      "name": "M3 · Chart Room",
+      "ids": [
+        "RD-12",
+        "RD-13",
+        "RD-14",
+        "RD-15",
+        "RD-41",
+        "RD-42",
+        "RD-43",
+        "RD-44",
+        "RD-45",
+        "RD-16"
+      ]
+    },
+    {
+      "name": "M4 · Home + Wave 1",
+      "ids": [
+        "RD-17",
+        "RD-38",
+        "RD-19",
+        "RD-46",
+        "RD-48"
+      ]
+    },
+    {
+      "name": "M5 · Maps and regions",
+      "ids": [
+        "RD-47",
+        "RD-23",
+        "RD-24",
+        "RD-53",
+        "RD-54"
+      ]
+    },
+    {
+      "name": "Search and PDF",
+      "ids": [
+        "RD-49",
+        "RD-51",
+        "RD-50",
+        "RD-52"
+      ]
+    },
+    {
+      "name": "M6 · Migration Dashboard (MD)",
+      "ids": [
+        "MD-1",
+        "MD-4",
+        "MD-7",
+        "MD-13",
+        "MD-14",
+        "MD-2",
+        "MD-3",
+        "MD-8a",
+        "MD-5",
+        "MD-8b",
+        "MD-9",
+        "MD-6",
+        "MD-15",
+        "MD-10",
+        "MD-11",
+        "MD-12"
+      ]
+    }
+  ],
+  "events": [
+    {
+      "at": "2026-11-28T22:32+04:00",
+      "label": "Count database live"
+    },
+    {
+      "at": "2026-11-29T05:10+04:00",
+      "label": "Wave 1 live"
+    },
+    {
+      "at": "2026-11-30T14:35+04:00",
+      "label": "Search and PDF live"
+    },
+    {
+      "at": "2026-11-30T22:22+04:00",
+      "label": "Dashboard design signed off"
+    },
+    {
+      "at": "2026-12-01T03:35+04:00",
+      "label": "Dashboard and regions live"
+    }
+  ],
+  "roadmap": [
+    {
+      "kind": "web",
+      "label": "Site v1: species pages, maps, region index, search",
+      "start": "2026-02-04",
+      "end": "2026-02-09"
+    },
+    {
+      "kind": "web",
+      "label": "Home page stories, spring report, species search",
+      "start": "2026-04-08",
+      "end": "2026-05-13"
+    },
+    {
+      "kind": "web",
+      "label": "Accounts: sign-in for saved views",
+      "start": "2026-06-03",
+      "end": "2026-06-03"
+    },
+    {
+      "kind": "web",
+      "label": "Reports hub, legal pages",
+      "start": "2026-06-28",
+      "end": "2026-06-29"
+    },
+    {
+      "kind": "web",
+      "label": "Newsletter sign-up box, mailing list sync",
+      "start": "2026-07-13",
+      "end": "2026-07-14"
+    },
+    {
+      "kind": "web",
+      "label": "Build hardening, volunteer section",
+      "start": "2026-07-28",
+      "end": "2026-07-28"
+    },
+    {
+      "kind": "web",
+      "label": "Redesign M1–M5: Wave 1 + regions live",
+      "start": "2026-11-28",
+      "end": "2026-12-01"
+    },
+    {
+      "kind": "web",
+      "label": "Migration Dashboard: live 1 Dec",
+      "start": "2026-11-30",
+      "end": "2026-12-01"
+    },
+    {
+      "kind": "data",
+      "label": "Count import pipeline v1",
+      "start": "2026-02-06",
+      "end": "2026-02-06"
+    },
+    {
+      "kind": "data",
+      "label": "Pipeline fixes: loader, parsers",
+      "start": "2026-04-06",
+      "end": "2026-04-06"
+    },
+    {
+      "kind": "data",
+      "label": "Site lookup API /v1",
+      "start": "2026-06-09",
+      "end": "2026-06-10"
+    },
+    {
+      "kind": "data",
+      "label": "Partner count feed",
+      "start": "2026-06-29",
+      "end": "2026-06-29"
+    },
+    {
+      "kind": "event",
+      "label": "Accessibility audit by an outside team",
+      "start": "2026-08-05",
+      "end": "2026-08-05"
+    },
+    {
+      "kind": "data",
+      "label": "Database moved to the new host",
+      "start": "2026-11-28",
+      "end": "2026-11-28"
+    },
+    {
+      "kind": "data",
+      "label": "Redesign data layer: regions, summaries, report API",
+      "start": "2026-11-28",
+      "end": "2026-11-29"
+    }
+  ],
+  "constraints": [
+    {
+      "task": "MD-12",
+      "earliestStart": "2026-12-08"
+    }
+  ],
+  "figures": {
+    "kpis": [
+      {
+        "label": "Planned tasks done",
+        "value": "66 of 78",
+        "note": "85%. RD redesign 43, MD Migration Dashboard 15, MIG database move 8. Left: 5 to do, 2 blocked, 5 not planned."
+      },
+      {
+        "label": "Page types on the new design",
+        "value": "6 live",
+        "note": "Home, Chart Room, Maps, Explore, Regions, region pages. The about and legal pages still use the old design."
+      },
+      {
+        "label": "Unit and database tests",
+        "value": "1,396 of 1,397",
+        "note": "1 skipped on purpose. Pipeline: 164 of 164 unit, 141 integration."
+      },
+      {
+        "label": "Browser tests",
+        "value": "844 passed",
+        "note": "Two flaky under full load, and each passed alone. 410 pre-launch checks skipped."
+      },
+      {
+        "label": "Heaviest page script, homepage",
+        "value": "152,604 B",
+        "note": "Limit 180,000 B. The old site sent 198 KB on every page."
+      },
+      {
+        "label": "Pages sent to search engines",
+        "value": "1,286",
+        "note": "Core 38 · regions 64 · species 1,184. 211 thin species pages left out of the index."
+      },
+      {
+        "label": "Count records in the database",
+        "value": "871,540",
+        "note": "All seasons. Last 12 months: 96,212 new records from 140 survey sites."
+      },
+      {
+        "label": "Commits this year",
+        "value": "318",
+        "note": "Site 241, pipeline 77. 190 of them in the 28 Nov – 1 Dec build."
+      }
+    ],
+    "goals": [
+      {
+        "goal": "1. Home is a live board: headline numbers, as-of date, filter bar and a chart band",
+        "set": "Redesign goals",
+        "status": "Met",
+        "note": "Live 29 Nov, then replaced on 1 Dec by the Migration Dashboard home; the board stays one click away."
+      },
+      {
+        "goal": "2. Charts live in one room: one stage, 19 reports, smooth switches between them",
+        "set": "Redesign goals",
+        "status": "Met",
+        "note": "Chart Room live with 19 reports, compare, print, share links and PDF."
+      },
+      {
+        "goal": "3. Maps come first: regions coloured by a chosen metric",
+        "set": "Redesign goals",
+        "status": "Blocked",
+        "note": "Maps live with the flyway map; the coloured region layer waits on the outline files (RD-20)."
+      },
+      {
+        "goal": "4. One filter bar (region, species, season) kept in the URL",
+        "set": "Redesign goals",
+        "status": "Met",
+        "note": "Live on the home, Chart Room, Maps and region pages."
+      },
+      {
+        "goal": "5. Monthly count briefs with an archive and a feed",
+        "set": "Redesign goals",
+        "status": "Not started",
+        "note": "Part of M6 (RD-28). Needs the newsletter service set up to send them."
+      },
+      {
+        "goal": "6. Every number carries its as-of date; small samples say so",
+        "set": "Redesign goals",
+        "status": "Met",
+        "note": "Every panel leads with its dates; \"Updated after each count\" sits under the title."
+      },
+      {
+        "goal": "7. Faster than today on every route, WCAG 2.2 AA, works on a phone",
+        "set": "Redesign goals",
+        "status": "Met",
+        "note": "All six measured pages are under the 180,000 B script limit, and the accessibility scan is clean on each."
+      },
+      {
+        "goal": "1. A dark palette site-wide: dark header, footer and tab bar, a dark home page and dark title bands",
+        "set": "Migration Dashboard goals",
+        "status": "Met",
+        "note": "Live 1 Dec 03:35 on every page, old pages included."
+      },
+      {
+        "goal": "2. A dark migration dashboard on real counts: tiles, a chart and rankings, each with its date",
+        "set": "Migration Dashboard goals",
+        "status": "Met",
+        "note": "All seven panels live. Since 04:42 the home page is the dashboard."
+      },
+      {
+        "goal": "3. Explore: a flyway estimator on real count data, run in the browser only",
+        "set": "Migration Dashboard goals",
+        "status": "Met",
+        "note": "Live at /explore and indexed."
+      },
+      {
+        "goal": "4. Menu: Chart Room · Maps · Explore · Regions · About",
+        "set": "Migration Dashboard goals",
+        "status": "Met",
+        "note": "Live, with \"Flyway map\" as the Maps default."
+      },
+      {
+        "goal": "5. Honest freshness: \"Updated after each count\", dates first",
+        "set": "Migration Dashboard goals",
+        "status": "Met",
+        "note": "The dashboard shows the date of the latest counts, not today's date."
+      },
+      {
+        "goal": "No figure on screen without its as-of date",
+        "set": "Rules that must never break",
+        "status": "Held",
+        "note": "Browser tests check the date lines on every page type."
+      },
+      {
+        "goal": "No copy claiming live, real-time or official data",
+        "set": "Rules that must never break",
+        "status": "Held",
+        "note": "Copy sweep MD-13; the site names its sources and their dates."
+      },
+      {
+        "goal": "No SQL built from request text",
+        "set": "Rules that must never break",
+        "status": "Held",
+        "note": "Every request value is parsed to a closed list or a number before it reaches a query, and tests send hostile input."
+      },
+      {
+        "goal": "No working URL lost",
+        "set": "Rules that must never break",
+        "status": "Held",
+        "note": "64 old site addresses redirect once (301) to their new pages."
+      },
+      {
+        "goal": "No animation that delays the main content or loops",
+        "set": "Rules that must never break",
+        "status": "Held",
+        "note": "The hero title changes colour only, so the first paint is never held back."
+      },
+      {
+        "goal": "The estimator never stores, sends or logs what you type",
+        "set": "Rules that must never break",
+        "status": "Held",
+        "note": "It runs in the browser; a browser test checks that no request carries the inputs."
+      },
+      {
+        "goal": "The live site changes only on your word",
+        "set": "Rules that must never break",
+        "status": "Held",
+        "note": "Wave 1 (29 Nov), the dashboard (1 Dec) and the regions (1 Dec) each went live on your word."
+      }
+    ],
+    "asks": [
+      {
+        "date": "30 Nov",
+        "title": "Search engine accounts.",
+        "text": "Is the site verified with the search engines? Without that no search change can be measured.",
+        "rec": "verify the domain today and submit the sitemap."
+      },
+      {
+        "date": "30 Nov",
+        "title": "Volunteer photo licence.",
+        "text": "Which licence should photos sent with counts carry?",
+        "rec": "CC BY, so other bird projects can reuse them."
+      },
+      {
+        "date": "30 Nov",
+        "title": "Count app offline mode.",
+        "text": "Should the count app keep sightings on the phone until it has a signal?",
+        "rec": "yes; most reserves have no signal."
+      },
+      {
+        "date": "30 Nov",
+        "title": "Report PDF branding.",
+        "text": "New mark and \"Heron Count\" wordmark on every PDF page?",
+        "rec": "yes."
+      },
+      {
+        "date": "30 Nov",
+        "title": "Data licence",
+        "text": "for the derived tables (for example an open licence with attribution).",
+        "rec": "leave out until you decide."
+      },
+      {
+        "date": "30 Nov",
+        "title": "Thin species pages.",
+        "text": "211 of 1,395 species with too few counts are left out of the index.",
+        "rec": "keep; object if you disagree."
+      },
+      {
+        "date": "30 Nov",
+        "title": "Stray branch origin/redesign.",
+        "text": "Created by mistake; my delete was refused.",
+        "rec": "delete it."
+      },
+      {
+        "date": "29 Nov",
+        "title": "Weather data for Nov and Dec 2025.",
+        "text": "Flyway figures rest on 10 of 12 months.",
+        "rec": "send the two months from the same export."
+      },
+      {
+        "date": "29 Nov",
+        "title": "Framework upgrade",
+        "text": "to the next minor release, for its faster builds.",
+        "rec": "yes, as the next change."
+      },
+      {
+        "date": "29 Nov",
+        "title": "Impossible counts.",
+        "text": "Keep them as records but never chart them? A count above a site's capacity stays out of every average.",
+        "rec": "approve these cut-offs."
+      },
+      {
+        "date": "29 Nov",
+        "title": "Marsh Point's −38.5% drop.",
+        "text": "Its peak is two high months in a row; the drop is real.",
+        "rec": "treat as real unless you know otherwise."
+      },
+      {
+        "date": "28 Nov",
+        "title": "Map outlines (RD-20).",
+        "text": "Approve two region-outline downloads from the national mapping portal, and their licence terms.",
+        "rec": "approve both downloads."
+      },
+      {
+        "date": "28 Nov",
+        "title": "The old server.",
+        "text": "Backed up, timers off.",
+        "rec": "delete it when convenient."
+      },
+      {
+        "date": "Earlier",
+        "title": "Name the volunteers",
+        "text": "on the credits page, or list their sites only?",
+        "rec": "sites only, unless each volunteer agrees."
+      }
+    ],
+    "log": [
+      {
+        "time": "00:08–02:46",
+        "text": "Migration Dashboard built in parallel: colours, header and footer, dashboard panels, estimator, flyway map, title bands (MD-1 to MD-15)."
+      },
+      {
+        "time": "02:02",
+        "text": "Per-task reviews dropped for one whole-branch review at the end, to finish before the morning."
+      },
+      {
+        "time": "03:26",
+        "text": "Whole-branch review fixes in; full check passed; pushed behind the flag (MD-11)."
+      },
+      {
+        "time": "03:35",
+        "text": "Migration Dashboard live for every visitor, on your word."
+      },
+      {
+        "time": "03:50",
+        "text": "/regions and every region page live on the new design (RD-54), on your word."
+      },
+      {
+        "time": "04:27",
+        "text": "Unknown region addresses keep the new header; Chart Room no longer jumps when a chart loads."
+      },
+      {
+        "time": "04:42",
+        "text": "The home page opens on the latest count, with the season's totals on a dark band."
+      },
+      {
+        "time": "04:49",
+        "text": "Species stays the default, and a line now names everything the counts cover."
+      },
+      {
+        "time": "04:59",
+        "text": "Under the title: \"Covers every survey: species, sites, weather and wetland cover.\""
+      },
+      {
+        "time": "04:58",
+        "text": "November count files received: 12,480 counts and 3,150 weather records, loaded and checked."
+      }
+    ],
+    "quality": {
+      "columns": [
+        "Page / Suite",
+        "Blocking script / Result",
+        "Limit / Notes",
+        "Shift"
+      ],
+      "rows": [
+        [
+          "/ (Migration Dashboard)",
+          "152,604 B",
+          "180,000 B",
+          "0.0000"
+        ],
+        [
+          "/charts",
+          "171,940 B",
+          "180,000 B",
+          "0.0000"
+        ],
+        [
+          "/explore",
+          "166,310 B",
+          "180,000 B target 170,000",
+          "0.0000"
+        ],
+        [
+          "/maps",
+          "169,022 B",
+          "180,000 B",
+          "0.0000"
+        ],
+        [
+          "/regions",
+          "158,447 B",
+          "180,000 B",
+          "0.0000"
+        ],
+        [
+          "/about (old page, new chrome)",
+          "149,915 B",
+          "180,000 B",
+          "0.0000"
+        ],
+        [
+          "Website unit + database",
+          "1,396 / 1,397",
+          "1 skipped on purpose; 96 files",
+          ""
+        ],
+        [
+          "Website browser (desktop, phone, reduced motion)",
+          "844 passed",
+          "410 pre-launch checks skipped. Two flaky under full load; each passed alone.",
+          ""
+        ],
+        [
+          "Pipeline unit",
+          "164 / 164",
+          "29 Nov",
+          ""
+        ],
+        [
+          "Pipeline integration",
+          "141 passed",
+          "Real Postgres, 28 Nov",
+          ""
+        ],
+        [
+          "Database rules (row access)",
+          "58 / 58",
+          "29 Nov",
+          ""
+        ],
+        [
+          "Production report API",
+          "19 / 19",
+          "Before Wave 1; warm p95 188 ms.",
+          ""
+        ]
+      ]
+    },
+    "remaining": {
+      "columns": [
+        "Task",
+        "Status",
+        "What it is",
+        "Waiting on"
+      ],
+      "rows": [
+        [
+          "MD-12",
+          "Due ≥ 8 Dec",
+          "Delete the old homepage board, its styles and the dashboard flag once the new home has run a week without a rollback.",
+          "Time"
+        ],
+        [
+          "RD-55",
+          "To do",
+          "Internal links: ranking cells link to region dashboards, and each region links to its flyway.",
+          "Nothing"
+        ],
+        [
+          "RD-25",
+          "To do",
+          "Species pages on the new design.",
+          "Nothing"
+        ],
+        [
+          "RD-26",
+          "To do",
+          "Check a species against its region's averages on the new design.",
+          "Nothing"
+        ],
+        [
+          "RD-27",
+          "To do",
+          "Index page: three summary indices.",
+          "Nothing"
+        ],
+        [
+          "RD-29",
+          "To do",
+          "About, legal and sign-in pages on the new design.",
+          "What sign-in should unlock"
+        ],
+        [
+          "RD-28",
+          "To do",
+          "Monthly count briefs with an archive.",
+          "Newsletter service setup"
+        ],
+        [
+          "RD-18",
+          "Deferred",
+          "Tile-to-chart animation and an outlook tile.",
+          "Your go-ahead (cut for time)"
+        ],
+        [
+          "RD-20, RD-21",
+          "Blocked",
+          "Region outlines and the coloured map.",
+          "Two outline downloads + licence terms"
+        ],
+        [
+          "RD-30",
+          "To do",
+          "Wave 3: switch the last old pages to the new design.",
+          "Your word to go live"
+        ],
+        [
+          "RD-31",
+          "To do",
+          "Final cleanup: delete the old pages, styles and redirects once Wave 3 has run a week.",
+          "Wave 3"
+        ]
+      ]
+    },
+    "risks": {
+      "columns": [
+        "Item",
+        "Effect",
+        "Next step"
+      ],
+      "rows": [
+        [
+          "Weather data for 10 of 12 months",
+          "Flyway figures miss Nov–Dec 2025.",
+          "Your two missing months."
+        ],
+        [
+          "Species averages stop at 2025",
+          "A 2026 field is blank in most source rows.",
+          "RD-26."
+        ],
+        [
+          "Duplicate sightings from two apps",
+          "Counts entered in both the app and the web form appear twice.",
+          "De-duplicate by observer, site and minute."
+        ],
+        [
+          "Map tiles stop at zoom 14",
+          "The free tile plan blurs the reserve maps up close.",
+          "Ask the tile provider for a research plan."
+        ],
+        [
+          "Old CSV exports lack a header row",
+          "Exports made before May open without column names.",
+          "Re-export them from the archive."
+        ],
+        [
+          "Region pages' date line on phones",
+          "The same long line that wrapped in the Chart Room.",
+          "Same fix as the Chart Room."
+        ],
+        [
+          "Night counts lack a moon phase",
+          "Owl surveys cannot be compared across months without it.",
+          "Add a moon-phase column to the count form."
+        ]
+      ]
+    }
+  }
+}

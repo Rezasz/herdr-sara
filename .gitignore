@@ -1,0 +1,8 @@
+*.zip
+node_modules/
+.DS_Store
+herdr-shot.png
+
+# Written by `herdr-app check` next to a mod for editor support; Herdr owns them
+jsconfig.json
+*.d.ts
