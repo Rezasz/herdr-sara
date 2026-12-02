@@ -41,11 +41,13 @@ with no dates are listed under the chart, with the task each one waits on.
 ![The Gantt's Sprint view of the Harbor Notes demo](assets/screenshots/gantt.png)
 
 ## Install
-Tell your Herdr agent:
+Sara is in Herdr's community gallery, [herdr.dev/layouts](https://herdr.dev/layouts). To add it, tell your agent:
 
 ```
-add herdr.dev/layouts/Rezasz/herdr-sara
+Read ~/.config/herdr-app/AGENTS.md, then add this layout: herdr.dev/layouts/Rezasz/herdr-sara
 ```
+
+The agent reads Sara's files first, then copies the layout and the mod into `~/.config/herdr-app`.
 
 Or install by hand (needs Node 22 or later):
 
@@ -152,9 +154,17 @@ node scripts/install.mjs
 
 If you edited a file in the installed copy, the install stops and names the file. It never overwrites your edit.
 
+Added by your agent from herdr.dev? Ask it to replace the installed copy from herdr.dev/layouts/Rezasz/herdr-sara. Say
+replace: Herdr's agent rules otherwise add a renamed second copy. The installer refuses to touch a copy it didn't
+install. Either way, Sara's data in `~/.config/herdr-app/sara/` stays.
+
 ## Uninstall
 `node scripts/install.mjs --uninstall` removes what it installed and keeps any file you edited. `--purge` also
 removes the `sara/` data folder, but only when nothing else is left in it.
+
+For a copy your agent added, delete `mods/sara/` and Sara's files in `layouts/` (`sara.json`, and `sara.svg` if it is
+there) under `~/.config/herdr-app`. Delete `sara/` too to drop Sara's data: your projects, decisions, briefs and
+snapshots.
 
 ## What it runs
 Sara makes no network calls. Everything goes through Herdr's own functions. Programs run as argument lists, never
