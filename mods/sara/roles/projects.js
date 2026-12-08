@@ -1,5 +1,5 @@
 // The projects dialog (overlay role `projects`, design §6.1 and §6.3), one role for five jobs opened from the header's
-// project menu: Add project, Add repo, Remove repo, Discover and Import snapshot. Each is a short flow: choose with the
+// project menu: Add project, Add repo, Remove repo, Remove project, Discover and Import snapshot. Each is a short flow: choose with the
 // system picker (or scan), tick, and press the one button that writes. The dialog names what it will write before the
 // button; every write changes only Sara's registry and snapshot folder (adapters/projects.js), never the owner's files.
 //
@@ -8,26 +8,27 @@
 // core/discover.js and adapters/projects.js; this file holds state and drawing.
 import { div } from "gpui-kit";
 import { Input, InputState, h_flex, v_flex } from "gpui-base";
-import { closeOverlay, notify, openOverlay, pickFiles, pickFolder, shared } from "herdr";
-import { addProject, addRepos, discoverScan, importSnapshot, machineZone, previewSnapshot, removeRepo, resolveFolder } from "../adapters/projects.js";
+import { closeOverlay, notify, openOverlay, pickFiles, pickFolder, setShared, shared } from "herdr";
+import { addProject, addProjects, addRepos, discoverScan, importSnapshot, machineZone, previewSnapshot, removeProject, removeRepo, resolveFolder } from "../adapters/projects.js";
 import { getWorkspace } from "../adapters/workspace.js";
 import { candidateRows, safeText, tidyName } from "../core/discover.js";
 import { formatTime } from "../core/time.js";
 import { button, chip, colors, emptyState, icon, segmented } from "../ui/kit.js";
 
-export const MODES = ["add-project", "add-repo", "remove-repo", "discover", "import"];
+export const MODES = ["add-project", "add-repo", "remove-repo", "remove-project", "discover", "import"];
 const SHOWN = 200; // rows drawn, and the only rows a button writes
 const thousands = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 const baseName = (p) => p.slice(p.lastIndexOf("/") + 1);
 
 export function openProjects({ mode, projectId = null }) {
-  return openOverlay({ mod: "sara", props: { role: "projects", mode, projectId }, kind: "dialog", modal: true, width: 660, height: mode === "remove-repo" ? 440 : 600 });
+  return openOverlay({ mod: "sara", props: { role: "projects", mode, projectId }, kind: "dialog", modal: true, width: 660, height: mode === "remove-repo" || mode === "remove-project" ? 440 : 600 });
 }
 
 const TITLES = {
   "add-project": "Add project",
   "add-repo": "Add repo",
   "remove-repo": "Remove repo",
+  "remove-project": "Remove project",
   discover: "Discover repos in ~/Projects",
   import: "Import report snapshot",
 };
@@ -63,7 +64,7 @@ export function prepare(view, props, cx) {
   const project = projects.find((p) => p.id === props?.projectId) ?? (checking ? projects[0] : null) ?? null;
   Object.assign(s, {
     mode, project, projects, overlay: props?.overlay ?? null, busy: false, error: null,
-    rows: [], picked: null, scan: null, nameInput: null, target: project ? "current" : "new",
+    rows: [], picked: null, scan: null, nameInput: null, target: "each",
     file: null, preview: null, confirm: null, scanning: null,
   });
   setName(s, "");
@@ -160,7 +161,10 @@ export async function submit(view, cx) {
   const name = String(s.nameInput?.value?.() ?? "");
   let done = null;
   const ok = await step(view, cx, async () => {
-    if (s.mode === "add-project" || (s.mode === "discover" && s.target === "new")) {
+    if (s.mode === "discover" && s.target === "each") {
+      const added = await addProjects(host, roots); // one registry update: all of them, or none
+      done = [`Added ${added.length} project${added.length === 1 ? "" : "s"}`, safeText(added.map((p) => p.name).join(", "), 200)];
+    } else if (s.mode === "add-project" || (s.mode === "discover" && s.target === "new")) {
       const p = await addProject(host, { name, workspaceFolder: s.picked?.kind === "workspace" ? s.picked.picked : null, repos: roots });
       done = [`Added ${p.name}`, `${p.repos.length} repo${p.repos.length === 1 ? "" : "s"}`];
     } else {
@@ -169,6 +173,17 @@ export async function submit(view, cx) {
     }
   });
   if (ok && done) finish(view, done[0], done[1]);
+}
+
+export async function removeProjectConfirmed(view, cx) {
+  const s = view.s;
+  if (!s.project) return;
+  const ok = await step(view, cx, () => removeProject(view.host, s.project.id));
+  if (!ok) return;
+  // the views fall back to the first project; the selection follows, so the Inspector does too
+  const sel = shared("sara.sel");
+  if (sel?.projectId === s.project.id) setShared("sara.sel", { ...sel, projectId: null, taskKey: null });
+  finish(view, `Removed ${s.project.name}`, "from Sara (registry only)");
 }
 
 async function removeConfirmed(view, cx) {
@@ -308,6 +323,20 @@ function renderRemove(view, c) {
     .child(h_flex().justify_end().child(button({ id: "sara-projects-cancel", label: "Close", onClick: () => close(view) })));
 }
 
+function renderRemoveProject(view, c) {
+  const s = view.s;
+  const repos = s.project.repos ?? [];
+  return v_flex().flex_1().min_h_0().gap(10)
+    .child(div().text_size(13).font_semibold().text_color(c.ink).child(`Remove ${s.project.name} from Sara?`))
+    .child(label(c, `Its repos · ${repos.length}`))
+    .child(v_flex().id("sara-projects-rp-repos").max_h(200).gap(4).overflow_y_scrollbar().children(repos.map((r) => line(c, shownPath(r.root)))))
+    .child(line(c, "Registry only: the repos, their worktrees and their files stay where they are. Sara keeps its records for the project (dates, decisions, briefs). A project added later under the same name, even from another repo, picks them up."))
+    .child(div().flex_1())
+    .child(h_flex().gap(8).justify_end()
+      .child(button({ id: "sara-projects-cancel", label: "Cancel", disabled: s.busy, onClick: () => close(view) }))
+      .child(button({ id: "sara-projects-remove", label: s.busy ? "Working…" : "Remove project", primary: true, disabled: s.busy, onClick: spawned((cx2) => removeProjectConfirmed(view, cx2)) })));
+}
+
 function renderImport(view, c) {
   const s = view.s;
   const p = s.preview;
@@ -343,29 +372,31 @@ export default {
     shared("sara.rev"); // the workspace bumps it after a rebuild: reading it keeps the held-by chips current
     const s = view.s;
     if (!s.mode) return emptyState("Projects", { on: "card" });
-    const needsProject = s.mode === "add-repo" || s.mode === "remove-repo" || s.mode === "import";
+    const needsProject = s.mode === "add-repo" || s.mode === "remove-repo" || s.mode === "remove-project" || s.mode === "import";
     let body;
     if (needsProject && !s.project) body = emptyState("Select a project first", { on: "card" });
     else if (s.mode === "remove-repo") body = renderRemove(view, c);
+    else if (s.mode === "remove-project") body = renderRemoveProject(view, c);
     else if (s.mode === "import") body = renderImport(view, c);
     else if (s.mode === "add-project") body = renderCandidates(view, c, { choose: true, pickLabel: "Choose folder…", buttonLabel: (n) => `Add project with ${n} repo${n === 1 ? "" : "s"}`, name: true });
     else if (s.mode === "add-repo") body = renderCandidates(view, c, { choose: true, pickLabel: "Choose folder…", buttonLabel: (n) => `Add ${n} repo${n === 1 ? "" : "s"} to ${s.project.name}`, name: false });
     else {
-      const asNew = s.target === "new" || !s.project;
+      const each = s.target === "each" || (s.target === "current" && !s.project);
+      const asNew = s.target === "new";
       body = v_flex().flex_1().min_h_0().gap(10)
         .child(
           h_flex().gap(8).items_center()
             .child(label(c, "Add the ticked repos to"))
-            .when(s.project !== null, (el) => el.child(segmented({
+            .child(segmented({
               id: "sara-projects-target",
-              items: [{ id: "current", label: s.project.name }, { id: "new", label: "A new project" }],
-              active: s.target,
+              items: [{ id: "each", label: "A project each" }, { id: "new", label: "One new project" }, ...(s.project ? [{ id: "current", label: s.project.name }] : [])],
+              active: each ? "each" : s.target,
               onPick: (id, cx) => { s.target = id; cx.notify(); },
-            })))
+            }))
             .child(div().flex_1())
             .child(button({ id: "sara-projects-rescan", label: "Rescan", disabled: s.busy, onClick: (_e, cx) => scan(view, cx) })),
         )
-        .child(renderCandidates(view, c, { choose: false, pickLabel: "", buttonLabel: (n) => (asNew ? `Add new project with ${n} repo${n === 1 ? "" : "s"}` : `Add ${n} repo${n === 1 ? "" : "s"} to ${s.project.name}`), name: asNew }));
+        .child(renderCandidates(view, c, { choose: false, pickLabel: "", buttonLabel: (n) => (each ? `Add ${n} project${n === 1 ? "" : "s"}` : asNew ? `Add new project with ${n} repo${n === 1 ? "" : "s"}` : `Add ${n} repo${n === 1 ? "" : "s"} to ${s.project.name}`), name: asNew }));
     }
     return v_flex().size_full().bg(c.card).p(16).gap(12)
       .child(div().text_size(15).font_semibold().text_color(c.ink).child(TITLES[s.mode]))

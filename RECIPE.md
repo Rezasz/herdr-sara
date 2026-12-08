@@ -18,8 +18,8 @@ and dividers are 1 px in the border colour. From top to bottom:
      - Sara's portrait in a 26 px circle (`mods/sara/ui/sara.png`; a gold `#feb12e` circle with a bold black "S" if it
        cannot load), then "Sara" in 15 px semibold;
      - a 1 px divider;
-     - the project menu, a popover listing the projects, then Add project…, Add repo…, Remove repo…,
-       Discover repos… and, for a project with a snapshot, Import snapshot…;
+     - the project menu, a popover listing the projects (scrolling past 12), then Add project…, Add repo…, Remove
+       repo…, Remove project…, Discover repos… and, for a project with a snapshot, Import snapshot…;
      - **Resume**, a 28 px bordered button with a play icon;
      - **Live | Snapshot**, shown only for a project with a snapshot;
      - the machine's name with a status dot;
@@ -142,7 +142,7 @@ A chip's text is its tone. Its fill is the tone at alpha `22`, and its outline i
   - Start, Resume and Link name the terminal and the command.
   - Answer names the `HANDOFF.md` and shows the one line that changes.
   - Send names the terminal and the exact line.
-  - Remove repo asks first.
+  - Remove repo and Remove project ask first, and change only Sara's registry.
 - **What moves:**
   - Expand makes the terminal take the work column; Restore brings the views back.
   - Cards change column as sessions change state.
@@ -227,7 +227,7 @@ A chip's text is its tone. Its fill is the tone at alpha `22`, and its outline i
   - Copy (`pbcopy`) and Open in editor (apps in `/Applications`, `~/Applications` and JetBrains Toolbox's folder)
     need macOS;
   - Widget For Claude is optional;
-  - Discover repos looks only in `~/Projects`.
+  - Discover repos looks only in `~/Projects`, and by default adds each ticked repo as its own project.
 
 ## Done when
 - `herdr-app check mods/sara` passes, and `npm test` reports zero failures.

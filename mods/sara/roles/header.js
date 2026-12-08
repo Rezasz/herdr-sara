@@ -62,6 +62,7 @@ const MENU_ACTIONS = [
   { id: "add-project", label: "Add project…", needsProject: false },
   { id: "add-repo", label: "Add repo…", needsProject: true },
   { id: "remove-repo", label: "Remove repo…", needsProject: true },
+  { id: "remove-project", label: "Remove project…", needsProject: true },
   { id: "discover", label: "Discover repos…", needsProject: false },
   // Only a project that already reads a report snapshot offers it: the report format is the author's own (core/snapshot.js).
   { id: "import", label: "Import snapshot…", needsProject: true, needsSnapshot: true },
@@ -125,11 +126,12 @@ export default {
         .child(div().max_w(220).truncate().child(project?.name ?? "No project"))
         .child(icon("chevron-down", { size: 12, color: c.quiet })),
     );
+    // The project rows scroll past 12 rows, so a long registry keeps the actions below in reach.
     const menu = v_flex().id("sara-project-menu").w(240).p(4).gap(2).rounded(8).border(1).border_color(c.line).bg(c.side)
-      .children(
+      .child(v_flex().id("sara-project-list").max_h(384).gap(2).overflow_y_scrollbar().children(
         projects.map((p) => {
           const on = p.id === project?.id;
-          return h_flex().id(`sara-project-${p.id}`).h(30).px(8).gap(8).items_center().rounded(5).cursor_pointer()
+          return h_flex().id(`sara-project-${p.id}`).h(30).flex_none().px(8).gap(8).items_center().rounded(5).cursor_pointer()
             .bg(on ? c.navy : "#00000000").hover((s) => s.bg(c.line)).text_size(12).text_color(on ? c.ink : c.body)
             .child(div().flex_1().min_w_0().truncate().child(p.name))
             .child(div().flex_none().text_size(11).text_color(c.quiet).child(`${p.tasks.filter((t) => t.delivery === "complete").length}/${p.tasks.length}`))
@@ -139,7 +141,7 @@ export default {
               cx.notify();
             });
         }),
-      )
+      ))
       .child(div().h(1).my(2).bg(c.line))
       .children(
         MENU_ACTIONS.filter((a) => !a.needsSnapshot || project?.hasSnapshot).map((a) => {

@@ -808,3 +808,162 @@ test("discover: a failed batch or a slow walk marks the scan truncated", async (
   assert.equal(steady.items.length, 150);
   assert.equal(steady.truncated, false);
 });
+
+// ---- SA-34: Discover adds each repo as its own project; Remove project ----
+
+test("discover: planAddProjects makes one project per repo, all or none", async () => {
+  const { planAddProjects } = await import("../mods/sara/core/discover.js");
+  assert.equal(typeof planAddProjects, "function", "planAddProjects exists");
+  const home = "/Users/o";
+  const reg = () => ({ schema: 1, projects: [proj("rnd", ["/Users/o/P/Learning/R&D"], { name: "R&D" })] });
+
+  const r = reg();
+  const added = planAddProjects(r, ["/Users/o/P/Focus Bell", "/Users/o/P/LabLyzer/R&D", "/Users/o/P/Other/Focus Bell"], { defaultTz: { name: "UTC+01:00", offsetMin: 60 }, home });
+  assert.deepEqual(added.map((p) => p.name), ["Focus Bell", "LabLyzer R&D", "Other Focus Bell"], "a taken name gets its parent folder in front");
+  assert.deepEqual(added.map((p) => p.repos.map((x) => x.root)), [["/Users/o/P/Focus Bell"], ["/Users/o/P/LabLyzer/R&D"], ["/Users/o/P/Other/Focus Bell"]]);
+  assert.equal(new Set(r.projects.map((p) => p.id)).size, 4, "ids stay unique");
+  assert.deepEqual(added[0].tz, { name: "UTC+04:00", offsetMin: 240 }, "the first project's zone, as Add project does");
+
+  // a held repo, or the same repo twice: refused by name. The copy passed in was changed up to the refusal; the store
+  // discards it (the adapter test shows nothing is written)
+  const held = reg();
+  assert.throws(() => planAddProjects(held, ["/Users/o/P/a", "/Users/o/P/Learning/R&D"], { home }), (e) => e.name === "Refused" && /held by R&D; nothing was added/.test(e.message));
+  assert.equal(held.projects.length, 2, "the discarded copy holds the first add");
+  assert.throws(() => planAddProjects(reg(), ["/Users/o/P/a", "/Users/o/P/a"], { home }), (e) => e.name === "Refused" && /nothing was added/.test(e.message));
+  assert.throws(() => planAddProjects(reg(), [], { home }), (e) => e.name === "Refused" && /no repo was chosen/.test(e.message));
+  // names ignore case; a taken prefixed name gets a number; a long parent folder is cut, never the repo's own name
+  const named = (projects, root) => planAddProjects({ schema: 1, projects }, [root], { home })[0].name;
+  assert.equal(named([proj("x", ["/Users/o/q/x"], { name: "focus bell" })], "/Users/o/P/Focus Bell"), "P Focus Bell");
+  assert.equal(named([proj("x", ["/Users/o/q/x"], { name: "x" }), proj("bx", ["/Users/o/q/bx"], { name: "B x" })], "/Users/o/P/B/x"), "B x 2");
+  const long = named([proj("tool", ["/Users/o/q/tool"], { name: "tool" })], `/Users/o/P/${"p".repeat(70)}/tool`);
+  assert.ok(long.endsWith(" tool") && long.length <= 60, long);
+
+  // the empty registry takes the machine's zone
+  const empty = planAddProjects({ schema: 1, projects: [] }, ["/Users/o/P/x"], { defaultTz: { name: "UTC+01:00", offsetMin: 60 }, home });
+  assert.deepEqual(empty[0].tz, { name: "UTC+01:00", offsetMin: 60 });
+});
+
+test("projects: addProjects is one registry write, each repo resolved to its main checkout", async () => {
+  assert.equal(typeof projectsAdapter.addProjects, "function", "addProjects exists");
+  const base = tempDir("sara-each-");
+  const a = join(base, "Alpha App");
+  const wt = join(base, "alpha-wt");
+  makeRepo(a, { worktrees: [{ path: wt, branch: "feat" }] });
+  const b = makeRepo(join(base, "beta")).dir;
+  const held = makeRepo(join(base, "held")).dir;
+  const host = newHost();
+  await seed(host, [proj("one", [held])]);
+  const before = registryText(host);
+
+  await assert.rejects(projectsAdapter.addProjects(host, [b, held]), (e) => e.name === "Refused" && /held by ONE; nothing was added/.test(e.message));
+  assert.equal(registryText(host), before, "all or nothing: no write");
+
+  const writes = () => host.calls.write.filter((f) => f === registryPath(host)).length;
+  const w0 = writes();
+  const added = await projectsAdapter.addProjects(host, [wt, b]);
+  assert.equal(writes() - w0, 1, "one registry write for two projects");
+  assert.deepEqual(added.map((p) => [p.id, p.name, p.repos[0].root]), [["alpha-app", "Alpha App", a], ["beta", "beta", b]], "the worktree became its main checkout");
+  assert.deepEqual(readRegistry(host).projects.map((p) => p.id), ["one", "alpha-app", "beta"]);
+  assert.deepEqual(getWorkspace(host).model.projects.map((p) => p.id), ["one", "alpha-app", "beta"], "the model was refreshed");
+});
+
+test("projects: Remove project changes the registry only", async () => {
+  assert.equal(typeof projectsAdapter.removeProject, "function", "removeProject exists");
+  const base = tempDir("sara-rmp-");
+  const keep = makeRepo(join(base, "keep")).dir;
+  const gone = makeRepo(join(base, "gone")).dir;
+  touch(join(gone, "HANDOFF.md"), "# g\n", 1_700_000_000);
+  const host = newHost();
+  await seed(host, [proj("keep", [keep]), proj("gone", [gone])]);
+  const overlay = join(host.appHome(), "sara/projects/gone.json");
+  mkdirSync(dirname(overlay), { recursive: true });
+  writeFileSync(overlay, "{}");
+  const repoBefore = treeList(gone);
+
+  await assert.rejects(projectsAdapter.removeProject(host, "nope"), (e) => e.name === "Refused" && /no project "nope"/.test(e.message));
+  const removed = await projectsAdapter.removeProject(host, "gone");
+  assert.equal(removed.id, "gone");
+  assert.deepEqual(readRegistry(host).projects.map((p) => p.id), ["keep"]);
+  assert.deepEqual(getWorkspace(host).model.projects.map((p) => p.id), ["keep"], "the model was refreshed");
+  assert.deepEqual(treeList(gone), repoBefore, "the repo is untouched");
+  assert.equal(readFileSync(overlay, "utf8"), "{}", "Sara's records for it stay");
+  // the last project can go too: an empty registry is a valid one
+  await projectsAdapter.removeProject(host, "keep");
+  assert.deepEqual(readRegistry(host).projects, []);
+
+  const checking = makeNodeHost({ home: tempDir("sara-home-"), appHome: tempDir("sara-app-"), checking: true });
+  await assert.rejects(projectsAdapter.removeProject(checking, "x"), { name: "Refused" });
+  await assert.rejects(projectsAdapter.addProjects(checking, [keep]), { name: "Refused" });
+});
+
+test("discover dialog: a project for each ticked repo is the default target", async () => {
+  const base = tempDir("sara-dlg-");
+  const [one, two, three] = ["one", "two", "three"].map((n) => makeRepo(join(base, n)).dir);
+  const host = newHost();
+  await seed(host, [proj("cur", [makeRepo(join(base, "cur")).dir])]);
+  await getWorkspace(host).refresh(null);
+  globalThis.__herdr = { settings: () => ({ dark: true }) };
+  const view = { host, s: {} };
+  dialog.prepare(view, { mode: "discover", projectId: "cur" }, cx);
+  await view.s.scanning;
+  assert.equal(view.s.target, "each", "each repo as its own project, by default");
+  view.s.rows = [one, two, three].map((root) => ({ root, hasHandoff: true, updatedMs: null, heldBy: null, ticked: root !== three, disabled: false }));
+  const text = texts(dialog.default.render(view)).join("\n");
+  assert.match(text, /A project each/);
+  assert.match(text, /One new project/);
+  assert.match(text, /CUR/, "the current project is still a target");
+  assert.match(text, /Add 2 projects/);
+  assert.doesNotMatch(text, /Project name/, "each project is named after its folder");
+
+  view.s.nameInput = { value: () => "" }; // the stand-in InputState holds no text; a project each needs none
+  await dialog.submit(view, cx);
+  assert.equal(view.s.error, null);
+  assert.deepEqual(readRegistry(host).projects.map((p) => p.name), ["CUR", "one", "two"]);
+
+  // without a selected project, the targets are the two new-project ones
+  const bare = { host, s: {} };
+  dialog.prepare(bare, { mode: "discover", projectId: null }, cx);
+  await bare.s.scanning;
+  bare.s.rows = [{ root: three, hasHandoff: true, updatedMs: null, heldBy: null, ticked: true, disabled: false }];
+  const t2 = texts(dialog.default.render(bare)).join("\n");
+  assert.match(t2, /A project each/);
+  assert.match(t2, /Add 1 project\b/);
+});
+
+test("remove project dialog: names the project and its repos, then removes it from the registry", async () => {
+  assert.ok(dialog.MODES.includes("remove-project"), "a remove-project mode");
+  const base = tempDir("sara-rmd-");
+  const a = makeRepo(join(base, "a")).dir;
+  const b = makeRepo(join(base, "b")).dir;
+  const host = newHost();
+  await seed(host, [proj("aa", [a]), proj("bb", [b])]);
+  await getWorkspace(host).refresh(null);
+  globalThis.__herdr = { settings: () => ({ dark: true }) };
+  const view = { host, s: {} };
+  dialog.prepare(view, { mode: "remove-project", projectId: "bb" }, cx);
+  const text = texts(dialog.default.render(view)).join("\n");
+  assert.match(text, /Remove BB from Sara\?/);
+  assert.ok(text.includes(b), "its repo is named");
+  assert.match(text, /Registry only/);
+  await dialog.removeProjectConfirmed(view, cx);
+  assert.equal(view.s.error, null);
+  assert.deepEqual(readRegistry(host).projects.map((p) => p.id), ["aa"]);
+
+  // the selection that named it is cleared, so every view falls back together
+  let sel = { projectId: "aa", taskKey: "aa:T-1", view: "overview" };
+  globalThis.__herdr = { settings: () => ({ dark: true }), shared: () => sel, setShared: (_k, v) => { sel = v; } };
+  const again = { host, s: {} };
+  dialog.prepare(again, { mode: "remove-project", projectId: "aa" }, cx);
+  await dialog.removeProjectConfirmed(again, cx);
+  assert.deepEqual(sel, { projectId: null, taskKey: null, view: "overview" });
+
+  // with no project chosen, the dialog asks for one
+  const none = { host, s: {} };
+  dialog.prepare(none, { mode: "remove-project", projectId: null }, cx);
+  assert.match(texts(dialog.default.render(none)).join("\n"), /Select a project first/);
+});
+
+test("header: the project menu offers Remove project…", () => {
+  const src = readFileSync(join(MOD, "roles/header.js"), "utf8");
+  assert.match(src, /\{ id: "remove-project", label: "Remove project…", needsProject: true \}/);
+});

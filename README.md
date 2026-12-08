@@ -76,7 +76,9 @@ mods, `keys.json` and `settings.json` alone. `--home <dir>` (or `HERDR_APP_HOME`
 
 ## Quick start
 1. Open the project menu (top left), pick **Add project…**, then the folder of a repo with a `HANDOFF.md`.
-   **Discover repos…** lists the repos in `~/Projects`, so you can add several at once.
+   **Discover repos…** lists the repos in `~/Projects`: tick the ones you want, and each becomes its own project
+   (or pick "One new project" to group them). **Remove project…** takes a project off the list; its repos and files
+   stay where they are, and so do Sara's records for it, which a project added later under the same name picks up.
 2. The views fill from that repo. Pick a task in the work breakdown: the Inspector on the right shows its summary,
    dependencies, decisions and session.
 3. Start Claude on the task from the Inspector, or **Resume** the project's own session from the header. Both name

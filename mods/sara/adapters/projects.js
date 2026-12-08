@@ -5,7 +5,7 @@
 // Reading the owner's folders is bounded and light: a walk of at most MAX_DIRS directories, `find` without symlinks, and
 // a stat to see whether a HANDOFF.md exists. A HANDOFF is never read here. Registry writes go through the workspace's
 // one store (its guarded queue); a conflict surfaces as the store's error and is never forced.
-import { DEFAULT_DEPTH, MAX_DIRS, Refused, cleanPath, planAddProject, planAddRepos, planRemoveRepo, planSnapshot, safeText, scanTree, snapshotErrorText, snapshotFileName, sortFound } from "../core/discover.js";
+import { DEFAULT_DEPTH, MAX_DIRS, Refused, cleanPath, planAddProject, planAddProjects, planAddRepos, planRemoveProject, planRemoveRepo, planSnapshot, safeText, scanTree, snapshotErrorText, snapshotFileName, sortFound } from "../core/discover.js";
 import { expandHome } from "../core/model.js";
 import { SCHEMA, validateSnapshot } from "../core/snapshot.js";
 import { PROJECT_ID } from "../core/store-schema.js";
@@ -158,6 +158,31 @@ export async function addProject(host, { name, workspaceFolder = null, repos = [
   });
   await refreshed(host, null);
   return added;
+}
+
+// Discover's "a project each" → the new projects, in order; all of them or none (one registry update). Each path
+// resolves to its main checkout, as in Add project.
+export async function addProjects(host, paths) {
+  const store = storeOf(host);
+  const roots = [];
+  for (const p of Array.isArray(paths) ? paths : []) roots.push(await mainCheckoutOf(host, p));
+  let added = null;
+  await store.updateRegistry((registry) => {
+    added = planAddProjects(registry, roots, { defaultTz: machineZone(host), home: host.home() });
+  });
+  await refreshed(host, null);
+  return added;
+}
+
+// Registry only. The repos, their files and Sara's records for the project stay as they are.
+export async function removeProject(host, projectId) {
+  const store = storeOf(host);
+  let removed = null;
+  await store.updateRegistry((registry) => {
+    removed = planRemoveProject(registry, projectId);
+  });
+  await refreshed(host, null);
+  return removed;
 }
 
 // → the new repo entries, in order; all of them or none (one registry update): the first refused repo is named, and

@@ -256,6 +256,50 @@ export function planRemoveRepo(registry, projectId, repoId) {
   return removed;
 }
 
+// A free display name for `root`: its folder's name; if taken, its parent folder's name in front ("LabLyzer R&D"), cut
+// from the parent's side so the repo's own name stays whole; if that is taken too, " 2", " 3"… Case is ignored.
+function eachName(root, taken) {
+  const own = tidyName(baseName(root));
+  const free = (n) => !taken.has(n.toLowerCase());
+  if (free(own)) return own;
+  const room = MAX_NAME - own.length - 1;
+  const parent = room > 0 ? tidyName(baseName(parentOf(root))).slice(0, room).trim() : "";
+  const base = parent === "" ? own : `${parent} ${own}`;
+  if (free(base)) return base;
+  for (let n = 2; ; n++) {
+    const name = `${base.slice(0, MAX_NAME - String(n).length - 1).trim()} ${n}`;
+    if (free(name)) return name;
+  }
+}
+
+// Discover's "a project each": one new project per root, named by eachName. All the roots or none, as planAddRepos: the
+// first refused one is named. The registry passed in is changed as far as the refusal; the store discards that copy.
+export function planAddProjects(registry, roots, { defaultTz = null, home }) {
+  const list = Array.isArray(roots) ? roots : [];
+  if (list.length === 0) refuse("no repo was chosen");
+  const added = [];
+  for (const root of list) {
+    try {
+      const taken = new Set(registry.projects.map((p) => String(p.name).toLowerCase()));
+      const name = eachName(String(root), taken);
+      added.push(planAddProject(registry, { name, roots: [root], defaultTz, home }));
+    } catch (e) {
+      if (e instanceof Refused) refuse(`${e.message}; nothing was added`);
+      throw e;
+    }
+  }
+  return added;
+}
+
+// Registry only: the repos, their files and Sara's own records for the project (its file under sara/projects/) stay.
+// Adding it back under the same name finds those records again.
+export function planRemoveProject(registry, projectId) {
+  const at = registry.projects.findIndex((p) => p.id === projectId);
+  if (at < 0) refuse(`no project "${projectId}" in the registry`);
+  const [removed] = registry.projects.splice(at, 1);
+  return removed;
+}
+
 // Points the project at a snapshot file (already copied into <appHome>/sara/snapshots/) → the previous name or null.
 export function planSnapshot(registry, projectId, name, snapshotProject) {
   const project = projectOf(registry, projectId);
