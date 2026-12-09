@@ -18,8 +18,9 @@ and dividers are 1 px in the border colour. From top to bottom:
      - Sara's portrait in a 26 px circle (`mods/sara/ui/sara.png`; a gold `#feb12e` circle with a bold black "S" if it
        cannot load), then "Sara" in 15 px semibold;
      - a 1 px divider;
-     - the project menu, a popover listing the projects (scrolling past 12), then Add project…, Add repo…, Remove
-       repo…, Remove project…, Discover repos… and, for a project with a snapshot, Import snapshot…;
+     - the project menu, a popover listing the projects (open ones first with a mint dot, scrolling past 12),
+       then Add project…, Add repo…, Remove repo…, Remove project…, Discover repos… and, for a project with a
+       snapshot, Import snapshot…;
      - **Resume**, a 28 px bordered button with a play icon;
      - **Live | Snapshot**, shown only for a project with a snapshot;
      - the machine's name with a status dot;
@@ -146,6 +147,10 @@ A chip's text is its tone. Its fill is the tone at alpha `22`, and its outline i
 - **What moves:**
   - Expand makes the terminal take the work column; Restore brings the views back.
   - Cards change column as sessions change state.
+  - The selected project follows the shown space, once per change of space or folder (checked every second): by
+    folder on this Mac, by repo folder name or space name on another machine. A repo with a `HANDOFF.md` that Sara
+    lacks is added as its own project first; a removed project or repo never is (`sara.dismissed`). A worktree
+    Sara's folders don't name selects the project that holds its repo.
   - Sara re-reads each repo every 15 s and agent lanes at most every 30 s. It watches Widget For Claude's folder for
     changes, and loads commits when you open Activity.
 

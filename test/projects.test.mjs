@@ -950,12 +950,13 @@ test("remove project dialog: names the project and its repos, then removes it fr
   assert.deepEqual(readRegistry(host).projects.map((p) => p.id), ["aa"]);
 
   // the selection that named it is cleared, so every view falls back together
-  let sel = { projectId: "aa", taskKey: "aa:T-1", view: "overview" };
-  globalThis.__herdr = { settings: () => ({ dark: true }), shared: () => sel, setShared: (_k, v) => { sel = v; } };
+  const store = { "sara.sel": { projectId: "aa", taskKey: "aa:T-1", view: "overview" }, "sara.dismissed": ["/gone"] };
+  globalThis.__herdr = { settings: () => ({ dark: true }), shared: (k) => store[k], setShared: (k, v) => { store[k] = v; } };
   const again = { host, s: {} };
   dialog.prepare(again, { mode: "remove-project", projectId: "aa" }, cx);
   await dialog.removeProjectConfirmed(again, cx);
-  assert.deepEqual(sel, { projectId: null, taskKey: null, view: "overview" });
+  assert.deepEqual(store["sara.sel"], { projectId: null, taskKey: null, view: "overview" });
+  assert.deepEqual(store["sara.dismissed"], ["/gone", a], "SA-35: following never adds its repo back");
 
   // with no project chosen, the dialog asks for one
   const none = { host, s: {} };
@@ -966,4 +967,40 @@ test("remove project dialog: names the project and its repos, then removes it fr
 test("header: the project menu offers Remove project…", () => {
   const src = readFileSync(join(MOD, "roles/header.js"), "utf8");
   assert.match(src, /\{ id: "remove-project", label: "Remove project…", needsProject: true \}/);
+});
+
+test("discover dialog: a repo added back by hand is followed again (SA-35)", async () => {
+  const base = tempDir("sara-undis-");
+  const back = makeRepo(join(base, "back")).dir;
+  const host = newHost();
+  await seed(host, [proj("cur", [makeRepo(join(base, "cur")).dir])]);
+  await getWorkspace(host).refresh(null);
+  const store = { "sara.dismissed": ["/kept", back] };
+  globalThis.__herdr = { settings: () => ({ dark: true }), shared: (k) => store[k], setShared: (k, v) => { store[k] = v; } };
+  const view = { host, s: {} };
+  dialog.prepare(view, { mode: "discover", projectId: "cur" }, cx);
+  await view.s.scanning;
+  view.s.rows = [{ root: back, hasHandoff: true, updatedMs: null, heldBy: null, ticked: true, disabled: false }];
+  view.s.nameInput = { value: () => "" };
+  await dialog.submit(view, cx);
+  assert.equal(view.s.error, null);
+  assert.deepEqual(store["sara.dismissed"], ["/kept"]);
+});
+
+test("remove repo dialog: the removed repo is never added back by following (SA-35)", async () => {
+  const base = tempDir("sara-rmr-");
+  const a = makeRepo(join(base, "a")).dir;
+  const b = makeRepo(join(base, "b")).dir;
+  const host = newHost();
+  await seed(host, [proj("two", [a, b])]);
+  await getWorkspace(host).refresh(null);
+  const store = {};
+  globalThis.__herdr = { settings: () => ({ dark: true }), shared: (k) => store[k], setShared: (k, v) => { store[k] = v; } };
+  const view = { host, s: {} };
+  dialog.prepare(view, { mode: "remove-repo", projectId: "two" }, cx);
+  view.s.confirm = { id: "r2", label: "r2", root: b, machine: null };
+  await dialog.removeConfirmed(view, cx);
+  assert.equal(view.s.error, null);
+  assert.deepEqual(readRegistry(host).projects[0].repos.map((r) => r.root), [a]);
+  assert.deepEqual(store["sara.dismissed"], [b]);
 });

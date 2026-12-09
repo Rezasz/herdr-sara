@@ -37,7 +37,7 @@ registerHooks({
         if (n === "View") return "export class View {}";
         if (url === "stub:herdr") {
           if (n === "shared") return "export const shared = (k) => globalThis.__shared.get(k);";
-          return `export const ${n} = () => undefined;`;
+          return `export const ${n} = (...a) => (globalThis.__herdrFns?.[${JSON.stringify(n)}] ?? (() => undefined))(...a);`;
         }
         return `export const ${n} = () => undefined;`;
       })
@@ -46,7 +46,8 @@ registerHooks({
   },
 });
 
-const headerRole = (await import("../mods/sara/roles/header.js")).default;
+const headerModule = await import("../mods/sara/roles/header.js");
+const headerRole = headerModule.default;
 
 // The header copy on temp homes (never the owner's WFC folder or app home).
 function openHeader(t, { sel, checking = false } = {}) {
@@ -74,4 +75,52 @@ test("header: opening Sara shows the view its tab bar lights", (t) => {
   assert.deepEqual(openHeader(t), [{ stack: "sara-views", child: "sara-overview" }], "no selection: Overview");
   assert.deepEqual(openHeader(t, { sel: { view: "constructor" } }), [{ stack: "sara-views", child: "sara-overview" }], "an unknown view: Overview");
   assert.deepEqual(openHeader(t, { sel: { view: "live" }, checking: true }), [], "under check, nothing runs");
+});
+
+// SA-35: the follow tick on Herdr stand-ins: the shown space selects its project once; a hand pick stays; an unknown
+// repo with a HANDOFF.md is added and selected while its space is still shown; one add at a time.
+test("header: Sara follows the shown space", async () => {
+  const { makeRepo } = await import("./helpers/git-fixture.mjs");
+  const { realpathSync } = await import("node:fs");
+  const { resetFollowMemo } = await import("../mods/sara/adapters/follow.js");
+  resetWorkspace();
+  resetFollowMemo();
+  const home = realpathSync(tempDir("sara-follow-home-"));
+  const known = makeRepo(join(home, "Projects/known"), { files: { "HANDOFF.md": "# k\n" } }).dir;
+  const fresh = makeRepo(join(home, "Projects/fresh"), { files: { "HANDOFF.md": "# f\n" } }).dir;
+  const other = makeRepo(join(home, "Projects/other")).dir;
+  globalThis.__shared = new Map();
+  const host = makeNodeHost({ home, appHome: tempDir("sara-follow-app-") });
+  const ws = getWorkspace(host);
+  await ws.store.updateRegistry((r) => {
+    r.projects = [other, known].map((root) => ({ id: root.slice(root.lastIndexOf("/") + 1), name: root.slice(root.lastIndexOf("/") + 1), tz: { name: "UTC", offsetMin: 0 }, workspaceFolder: null, repos: [{ id: "r", root, machine: null, label: "r" }], sources: { handoff: true, snapshot: null }, sensitive: [] }));
+  });
+  await ws.refresh(null);
+  let folder = known;
+  globalThis.__herdrFns = {
+    spaces: () => [{ id: "s1", active: true, machine: null, folder, name: "", tabs: [] }],
+    panes: () => [],
+    setShared: (k, v) => globalThis.__shared.set(k, v),
+    notify: () => null,
+  };
+  const spawned = [];
+  const cx = { spawn: (fn) => spawned.push(fn({ notify() {} })) };
+  const view = { host, s: {} };
+  const sel = () => globalThis.__shared.get("sara.sel")?.projectId;
+
+  headerModule.followTick(view, cx);
+  assert.equal(sel(), "known", "the shown space's project, over the first one");
+  globalThis.__shared.set("sara.sel", { projectId: "other" });
+  headerModule.followTick(view, cx);
+  assert.equal(sel(), "other", "picked by hand: it stays while the place does");
+
+  folder = fresh;
+  headerModule.followTick(view, cx);
+  assert.equal(spawned.length, 1, "an add started");
+  headerModule.followTick(view, cx);
+  assert.equal(spawned.length, 1, "one add at a time");
+  await spawned[0];
+  assert.equal(sel(), "fresh", "added, then selected while its space is shown");
+  assert.equal(view.s.following, false);
+  delete globalThis.__herdrFns;
 });

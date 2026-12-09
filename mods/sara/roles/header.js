@@ -1,7 +1,9 @@
 import { div } from "gpui-kit";
 import { Avatar, AvatarFallback, AvatarImage, h_flex, v_flex, Popover } from "gpui-base";
-import { machines, notify, run, setBadge, setShared, shared } from "herdr";
+import { machines, notify, panes, run, setBadge, setShared, shared, spaces } from "herdr";
+import { addForPlace } from "../adapters/follow.js";
 import { getWorkspace } from "../adapters/workspace.js";
+import { followStep, openFirst, openProjectIds, projectForPlace, shownPlace } from "../core/follow.js";
 import { badgeChange, machineLabel, needsText, snapshotAsOfMs, tabSelection } from "../core/tree.js";
 import { formatTime } from "../core/time.js";
 import { chromeColors, icon, noDrag } from "../ui/kit.js";
@@ -32,6 +34,40 @@ function pick(view, section) {
 
 function selectProject(projectId) {
   setShared("sara.sel", { ...(shared("sara.sel") ?? {}), projectId, taskKey: null });
+}
+
+// SA-35: Sara follows the space Herdr shows, as dynamic-board's header does. Once per place (space, machine, folder):
+// its project is selected, or, for a repo Sara does not have, added first (adapters/follow.js); a worktree its
+// folders don't name selects the project holding its repo. A project picked by hand stays until the place changes,
+// and after a reload of Sara the shown place is followed again. One tick a second reads Herdr's own state; an add runs one at a time.
+export const FOLLOW_MS = 1000;
+export function followTick(view, cx) {
+  const s = view.s;
+  if (s.following) return;
+  const ws = getWorkspace(view.host);
+  const projects = ws.model.projects;
+  const place = shownPlace(spaces(), panes());
+  const step = followStep({
+    followed: s.followed ?? null, place, match: projectForPlace(place, projects),
+    selected: shared("sara.sel")?.projectId ?? projects[0]?.id ?? null, loaded: Boolean(ws.model.builtAt),
+  });
+  s.followed = step.followed;
+  if (step.select) selectProject(step.select);
+  if (!step.tryAdd) return;
+  s.following = true;
+  // the add's first host call starts in this task's first part (CLAUDE.md, mod runtime limits)
+  cx.spawn(async (cx2) => {
+    try {
+      const dismissed = shared("sara.dismissed");
+      const found = await addForPlace(view.host, place, { dismissed: Array.isArray(dismissed) ? dismissed : [], projects: getWorkspace(view.host).model.projects });
+      if (found && shownPlace(spaces(), panes())?.key === place.key) selectProject(found.projectId);
+    } catch (e) {
+      notify({ title: "Sara could not add this project", body: String(e?.message ?? e), level: "error" });
+    } finally {
+      s.following = false;
+      cx2?.notify?.();
+    }
+  });
 }
 
 // A small switch in the chrome palette (kit.segmented follows the light theme, and the header is black in both).
@@ -85,6 +121,7 @@ export default {
     if (view.host.checking()) return;
     // The header copy is the workspace controller: it loads the sources and starts the 15 s poll.
     getWorkspace(view.host).ensureStarted(cx);
+    cx.timer.every(FOLLOW_MS, (cx2) => followTick(view, cx2));
     // Herdr keeps the stack's last child across layout switches, so show the view the tab bar lights (O-3 live gate:
     // Overview was lit over Files).
     view.host.run("layout.select", { stack: "sara-views", child: `sara-${activeView(shared("sara.sel"))}` });
@@ -126,13 +163,16 @@ export default {
         .child(div().max_w(220).truncate().child(project?.name ?? "No project"))
         .child(icon("chevron-down", { size: 12, color: c.quiet })),
     );
-    // The project rows scroll past 12 rows, so a long registry keeps the actions below in reach.
+    // The project rows scroll past 12 rows, so a long registry keeps the actions below in reach. Projects with a space
+    // open in Herdr come first, with a dot.
+    const openIds = openProjectIds(spaces(), panes(), projects);
     const menu = v_flex().id("sara-project-menu").w(240).p(4).gap(2).rounded(8).border(1).border_color(c.line).bg(c.side)
       .child(v_flex().id("sara-project-list").max_h(384).gap(2).overflow_y_scrollbar().children(
-        projects.map((p) => {
+        openFirst(projects, openIds).map((p) => {
           const on = p.id === project?.id;
           return h_flex().id(`sara-project-${p.id}`).h(30).flex_none().px(8).gap(8).items_center().rounded(5).cursor_pointer()
             .bg(on ? c.navy : "#00000000").hover((s) => s.bg(c.line)).text_size(12).text_color(on ? c.ink : c.body)
+            .child(div().size(6).flex_none().rounded(3).bg(openIds.has(p.id) ? c.mint : "#00000000"))
             .child(div().flex_1().min_w_0().truncate().child(p.name))
             .child(div().flex_none().text_size(11).text_color(c.quiet).child(`${p.tasks.filter((t) => t.delivery === "complete").length}/${p.tasks.length}`))
             .on_click((_e, cx) => {

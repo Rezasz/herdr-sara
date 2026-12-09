@@ -31,6 +31,11 @@ which session works on what, and what changed in git.
   Git runs read-only, with hooks, filters and network access off.
 - **Files and Prepare handoff.** Browse a checkout, select lines, and hand them to a session as a brief file.
 - **Terminal dock.** The selected task's terminal sits under the views. Expand it to take the whole work column.
+- **Follows your work.** Sara shows the project of the space you're in, as Herdr's own header names it. A git repo
+  with a `HANDOFF.md` that Sara doesn't have yet is added as its own project the first time you work in it. A space on
+  another machine matches by its name, then its folder's (`…/lumen` → lumen, from your `~/Projects` checkout). Projects
+  open in Herdr come first in the project menu, with a dot. A project you pick by hand stays until the space you're in
+  changes, or its folder does (another tab, a `cd`), and after Sara reloads.
 
 ## Screenshots
 The screenshots show Harbor Notes, the invented project `scripts/make-demo.mjs` builds (see Quick start).
@@ -79,6 +84,7 @@ mods, `keys.json` and `settings.json` alone. `--home <dir>` (or `HERDR_APP_HOME`
    **Discover repos…** lists the repos in `~/Projects`: tick the ones you want, and each becomes its own project
    (or pick "One new project" to group them). **Remove project…** takes a project off the list; its repos and files
    stay where they are, and so do Sara's records for it, which a project added later under the same name picks up.
+   Sara never adds a removed project or repo back on its own; adding it by hand does.
 2. The views fill from that repo. Pick a task in the work breakdown: the Inspector on the right shows its summary,
    dependencies, decisions and session.
 3. Start Claude on the task from the Inspector, or **Resume** the project's own session from the header. Both name
@@ -202,7 +208,10 @@ through a shell (except Copy, below), and each has a timeout.
   - Widget For Claude's session records, if present. Their message text is never kept;
   - Claude Code's session folders under `~/.claude/projects`, for agent lanes: subagent meta files, file times, and
     the last line of a lane's `progress.md`. Transcripts are never opened;
-  - `~/Projects`, only when you use Discover repos.
+  - `~/Projects`, when you use Discover repos, and at most every 10 minutes when you work in a space on another
+    machine whose project Sara doesn't have yet (to find your checkout of it);
+  - the folder of the space you're in: two `git rev-parse` calls and a check for `HANDOFF.md`; adding the repo then
+    runs Add project's own read-only git checks.
 - **Writes:** its store and briefs under `~/.config/herdr-app/sara/`. Answering a Needs-you item can also write it back
   into that repo's `HANDOFF.md`:
   - only after a confirmation that names the file and shows the one line that changes;

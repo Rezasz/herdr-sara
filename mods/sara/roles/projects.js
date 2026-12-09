@@ -12,6 +12,8 @@ import { closeOverlay, notify, openOverlay, pickFiles, pickFolder, setShared, sh
 import { addProject, addProjects, addRepos, discoverScan, importSnapshot, machineZone, previewSnapshot, removeProject, removeRepo, resolveFolder } from "../adapters/projects.js";
 import { getWorkspace } from "../adapters/workspace.js";
 import { candidateRows, safeText, tidyName } from "../core/discover.js";
+import { dismissedAdd, dismissedRemove } from "../core/follow.js";
+import { expandHome } from "../core/model.js";
 import { formatTime } from "../core/time.js";
 import { button, chip, colors, emptyState, icon, segmented } from "../ui/kit.js";
 
@@ -172,7 +174,18 @@ export async function submit(view, cx) {
       done = [`Added to ${s.project.name}`, `${roots.length} repo${roots.length === 1 ? "" : "s"}`];
     }
   });
-  if (ok && done) finish(view, done[0], done[1]);
+  if (ok && done) {
+    undismiss(roots);
+    finish(view, done[0], done[1]);
+  }
+}
+
+// SA-35: a project removed by hand is not added back by following; a repo added by hand again is followed again.
+const dismissedNow = () => (Array.isArray(shared("sara.dismissed")) ? shared("sara.dismissed") : []);
+function undismiss(roots) {
+  const list = dismissedNow();
+  const next = dismissedRemove(list, roots);
+  if (next.length !== list.length) setShared("sara.dismissed", next);
 }
 
 export async function removeProjectConfirmed(view, cx) {
@@ -181,15 +194,18 @@ export async function removeProjectConfirmed(view, cx) {
   const ok = await step(view, cx, () => removeProject(view.host, s.project.id));
   if (!ok) return;
   // the views fall back to the first project; the selection follows, so the Inspector does too
+  const home = view.host.home();
+  setShared("sara.dismissed", dismissedAdd(dismissedNow(), (s.project.repos ?? []).filter((r) => !r.machine).map((r) => expandHome(r.root, home))));
   const sel = shared("sara.sel");
   if (sel?.projectId === s.project.id) setShared("sara.sel", { ...sel, projectId: null, taskKey: null });
   finish(view, `Removed ${s.project.name}`, "from Sara (registry only)");
 }
 
-async function removeConfirmed(view, cx) {
+export async function removeConfirmed(view, cx) {
   const s = view.s;
   if (!s.confirm) return;
   const ok = await step(view, cx, () => removeRepo(view.host, s.project.id, s.confirm.id));
+  if (ok && !s.confirm.machine) setShared("sara.dismissed", dismissedAdd(dismissedNow(), [expandHome(s.confirm.root, view.host.home())]));
   if (ok) finish(view, `Removed ${s.confirm.label}`, `from ${s.project.name} (registry only)`);
 }
 
@@ -315,7 +331,7 @@ function renderRemove(view, c) {
           h_flex().id(`sara-projects-repo-${r.id}`).gap(8).items_center().px(8).py(5).rounded(6).bg(c.panel).border(1).border_color(c.lineSoft)
             .child(div().w(120).flex_none().truncate().text_size(12).font_semibold().text_color(c.ink).child(r.label))
             .child(div().flex_1().min_w_0().truncate().text_size(12).text_color(c.body).child(r.root))
-            .child(button({ id: `sara-projects-rm-${r.id}`, label: "Remove…", disabled: repos.length <= 1, onClick: (_e, cx) => { s.confirm = { id: r.id, label: r.label, root: r.root }; cx.notify(); } })),
+            .child(button({ id: `sara-projects-rm-${r.id}`, label: "Remove…", disabled: repos.length <= 1, onClick: (_e, cx) => { s.confirm = { id: r.id, label: r.label, root: r.root, machine: r.machine ?? null }; cx.notify(); } })),
         ),
       ),
     )
